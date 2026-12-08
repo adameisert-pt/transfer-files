@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLC Control Interface</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            background: #f5f5f5;
+            color: #0058c8;
+            font-size: 12px;
+            font-weight: 300;
+        }
+        
+        .logo-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #ccc;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: left;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo-container img {
+            height: 60px;
+            width: auto;
+            max-width: 300px;
+            object-fit: contain;
+            transition: all 0.3s ease;
+        }
+        
+        .logo-container img.printer-running {
+            animation: logoPulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes logoPulse {
+            from { 
+                opacity: 0.7;
+                transform: scale(0.98);
+            }
+            to { 
+                opacity: 1;
+                transform: scale(1.02);
+            }
+        }
+        
+        .main-container {
+            display: flex;
+            flex: 1;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .status-panel {
+            width: 300px;
+            background: rgba(255, 255, 255, 0.9);
+            border-right: 1px solid #ccc;
+            padding: 20px;
+            overflow-y: auto;
+            height: 100%;
+            backdrop-filter: blur(10px);
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .status-panel h2 {
+            color: #0058c8;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .status-panel h3 {
+            color: #0048a8;
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .status-panel p {
+            margin: 8px 0;
+            font-size: 14px;
+            color: #333;
+            font-weight: 400;
+        }
+        
+        .content-container {
+            flex-grow: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.7);
+        }
+        
+        .section {
+            border: 1px solid #ddd;
+            padding: 20px;
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section h3 {
+            color: #0058c8;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        tr.printed {
+        background-color: rgba(0, 88, 200, 0.5) !important;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 8px;
+            text-align: left;
+            font-size: 11px;
+        }
+        
+        th {
+            background: rgba(0, 88, 200, 0.1);
+            color: #0058c8;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        td {
+            color: #333;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .tag-table-wrapper {
+            max-height: 600px; /* Adjust as needed */
+            overflow-y: auto;
+            width: 100%;
+        }
+        
+        #tag-table {
+            width: 100%;
+            display: table;
+        }
+        
+        button {
+            margin: 5px;
+            padding: 8px 16px;
+            cursor: pointer;
+            background: linear-gradient(45deg, #0058c8, #0048a8);
+            color: #fff;
+            border: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 88, 200, 0.2);
+        }
+        
+        button:hover {
+            background: linear-gradient(45deg, #0078e8, #0058c8);
+            box-shadow: 0 4px 15px rgba(0, 88, 200, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        input[type="number"] {
+            width: 100px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #ccc;
+            color: #0058c8;
+            padding: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            border-radius: 4px;
+        }
+        
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #0058c8;
+            box-shadow: 0 0 5px rgba(0, 88, 200, 0.3);
+        }
+        
+        input[type="file"] {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #ccc;
+            color: #0058c8;
+            padding: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            border-radius: 4px;
+        }
+        
+        input[type="checkbox"] {
+            accent-color: #0058c8;
+            margin-right: 8px;
+        }
+        
+        label {
+            color: #333;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .connection-status {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            font-weight: 500;
+            color: white;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .connected {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: #fff;
+            border-color: #28a745;
+            box-shadow: 0 0 10px rgba(40, 167, 69, 0.3);
+        }
+        
+        .disconnected {
+            background: linear-gradient(45deg, #dc3545, #c82333);
+            color: #fff;
+            border-color: #dc3545;
+            box-shadow: 0 0 10px rgba(220, 53, 69, 0.3);
+        }
+        
+        .status-text-on, .status-text-active {
+            font-weight: 500;
+            color: #28a745;
+            text-shadow: 0 0 5px rgba(40, 167, 69, 0.3);
+        }
+        
+        .status-text-off, .status-text-inactive {
+            font-weight: 500;
+            color: #dc3545;
+            text-shadow: 0 0 5px rgba(220, 53, 69, 0.3);
+        }
+        
+        .tag-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .csv-upload {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .placement-grid {
+            display: grid;
+            grid-template-columns: auto 150px 150px auto;
+            gap: 15px;
+            align-items: center;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .placement-box {
+            width: 150px;
+            height: 105px;
+            border: 2px solid #0058c8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 24px;
+            font-weight: 500;
+            color: #0058c8;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 88, 200, 0.1);
+            text-shadow: 0 0 10px rgba(0, 88, 200, 0.3);
+            transition: background-color 0.3s ease;
+        }
+        
+        .placement-box.printed {
+            background: rgba(0, 88, 200, 0.5);
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .placement-box-right {
+            justify-self: end;
+        }
+        
+        .placement-label {
+            font-weight: 500;
+            text-align: center;
+            color: #0058c8;
+            font-size: 14px;
+            text-shadow: 0 0 5px rgba(0, 88, 200, 0.3);
+        }
+        
+        .tag-table-wrapper {
+            max-height: 600px; /* Updated to your specified value */
+            overflow-y: auto;
+            width: 100%;
+        }
+
+        /* Scrollbar styling */
+        .tag-table-wrapper::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .tag-table-wrapper::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .tag-table-wrapper::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 4px;
+            opacity: 0; /* Initially hidden */
+            transition: opacity 0.3s ease; /* Smooth fade effect */
+        }
+
+        .tag-table-wrapper:hover::-webkit-scrollbar-thumb,
+        .tag-table-wrapper::-webkit-scrollbar-thumb:hover {
+            opacity: 1; /* Visible on hover or active scrolling */
+        }
+        
+        /* Glitch effect for headers */
+        .status-panel h2::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(0, 88, 200, 0.1), transparent);
+            animation: scan 3s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Pulse animation for active elements */
+        .status-text-on, .status-text-active {
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse {
+            from { opacity: 0.8; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <img src="pascal_logo.svg" alt="Pascal Logo" id="pascal-logo" />
+    </div>
+    
+    <div class="main-container">
+        <div class="status-panel">
+            <h2>Status</h2>
+            <div id="status">
+                <h3>Process Monitoring</h3>
+                <div>
+                    <p>PLC Initialized: <span id="plc-initialized">OFF</span></p>
+                    <p>Printer Running: <span id="printer-running">OFF</span></p>
+                    <p>Laser Power: <span id="laser-power">OFF</span></p>
+                    <p>Bit1: <span id="bit1">OFF</span></p>
+                    <p>Bit2: <span id="bit2">OFF</span></p>
+                    <p>Bit3: <span id="bit3">OFF</span></p>
+                    <p>Bit4: <span id="bit4">OFF</span></p>
+                </div>
+                <div>
+                    <p>Tag Position: <span id="tag-position">0</span></p>
+                    <p>Tag Index: <span id="tag-index">0</span></p>
+                    <p>PositionBit0: <span id="position-bit0">OFF</span></p>
+                    <p>PositionBit1: <span id="position-bit1">OFF</span></p>
+                    <p>PositionBit2: <span id="position-bit2">OFF</span></p>
+                    <p>Number of Tags: <span id="num-tags">0</span></p>
+                    <p>Tag Done: <span id="tag-done">Inactive</span></p>
+                    <p>Eight Done: <span id="eight-done">Inactive</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="content-container">
+            <div class="section">
+                <div id="tag-list">
+                    <div class="tag-list-header">
+                        <h3>Tag List</h3>
+                        <div class="csv-upload">
+                            <input type="file" id="csv-upload" accept=".csv">
+                            <button onclick="uploadCSV()">Upload CSV</button>
+                        </div>
+                    </div>
+                    <div class="tag-table-wrapper">
+                        <table id="tag-table">
+                            <thead>
+                                <tr>
+                                    <th>Index</th>
+                                    <th>Tag Number</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tag-table-body">
+                                <tr><td colspan="4">No tags loaded</td></tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td></td>
+                                    <td><input type="number" id="new-tag-number" min="0" max="1023"></td>
+                                    <td></td>
+                                    <td><button onclick="appendTag()">Add</button></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div>
+                    <label><input type="checkbox" id="print-mode"> Duplicated Mode</label>
+                </div>
+                <div>
+                    <button onclick="startProcess()">START</button>
+                    <button onclick="resetProcess()">RESET</button>
+                </div>
+                <div id="placement">
+                    <h3>Placement</h3>
+                    <div class="placement-grid">
+                        <div class="placement-label">1</div>
+                        <div class="placement-box" id="placement-1">0</div>
+                        <div class="placement-box placement-box-right" id="placement-5">0</div>
+                        <div class="placement-label">5</div>
+                        <div class="placement-label">2</div>
+                        <div class="placement-box" id="placement-2">0</div>
+                        <div class="placement-box placement-box-right" id="placement-6">0</div>
+                        <div class="placement-label">6</div>
+                        <div class="placement-label">3</div>
+                        <div class="placement-box" id="placement-3">0</div>
+                        <div class="placement-box placement-box-right" id="placement-7">0</div>
+                        <div class="placement-label">7</div>
+                        <div class="placement-label">4</div>
+                        <div class="placement-box" id="placement-4">0</div>
+                        <div class="placement-box placement-box-right" id="placement-8">0</div>
+                        <div class="placement-label">8</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="connection-status disconnected" id="connection-status"> Server Disconnected</div>
+
+    <script>
+        let ws = null;
+        let lastPrintMode = false;
+        // Add audio object and state tracking
+        const eightDoneAudio = new Audio('https://cdn.pixabay.com/download/audio/2025/03/22/audio_13c95b3c9f.mp3'); // Replace with your audio URL
+        let lastEightDoneState = false; // Track previous EightDoneBuzzer state
+
+        function connectWebSocket() {
+            const clientId = 'client_' + Math.random().toString(36).substr(2, 9);
+            ws = new WebSocket(`ws://localhost:8000/ws?client_id=${clientId}`);
+            const statusDiv = document.getElementById('connection-status');
+            console.log(`Attempting WebSocket connection with client_id=${clientId}`);
+            ws.onopen = () => {
+                statusDiv.textContent = 'Server Connected';
+                statusDiv.className = 'connection-status connected';
+                console.log('WebSocket connected');
+            };
+            ws.onmessage = (event) => {
+                try {
+                    const message = JSON.parse(event.data);
+                    console.log('Received WebSocket message:', message);
+                    if (message.type === 'status_update') {
+                        updateUI(message.data);
+                    } else if (message.type === 'action_result') {
+                        console.log(`Action ${message.action}: ${message.success ? 'Success' : 'Failed - ' + message.error}`);
+                        if (message.action === 'append_tag' && message.success) {
+                            document.getElementById('new-tag-number').value = '';
+                        }
+                    }
+                } catch (e) {
+                    console.error('Error parsing WebSocket message:', e);
+                }
+            };
+            ws.onclose = () => {
+                statusDiv.textContent = 'Disconnected';
+                statusDiv.className = 'connection-status disconnected';
+                console.log('WebSocket disconnected, reconnecting...');
+                setTimeout(connectWebSocket, 1000);
+            };
+            ws.onerror = (error) => {
+                console.error('WebSocket error:', error);
+            };
+        }
+
+        function updateUI(data) {
+            console.log('Updating UI with data:', {
+                PrintedStatus: data.PrintedStatus,
+                PrinterRunning: data.PrinterRunning,
+                LaserPower: data.LaserPower,
+                Bit1: data.Bit1,
+                Bit2: data.Bit2,
+                Bit3: data.Bit3,
+                Bit4: data.Bit4,
+                Web_InitComplete: data.Web_InitComplete
+            });
+
+            const plcInitialized = document.getElementById('plc-initialized');
+            plcInitialized.textContent = data.Web_InitComplete ? 'ON' : 'OFF';
+            plcInitialized.className = data.Web_InitComplete ? 'status-text-on' : 'status-text-off';
+
+            const printerRunning = document.getElementById('printer-running');
+            printerRunning.textContent = data.PrinterRunning ? 'ON' : 'OFF';
+            printerRunning.className = data.PrinterRunning ? 'status-text-on' : 'status-text-off';
+
+            const logo = document.getElementById('pascal-logo');
+            if (data.PrinterRunning) {
+                logo.classList.add('printer-running');
+            } else {
+                logo.classList.remove('printer-running');
+            }
+
+            const laserPower = document.getElementById('laser-power');
+            laserPower.textContent = data.LaserPower ? 'ON' : 'OFF';
+            laserPower.className = data.LaserPower ? 'status-text-on' : 'status-text-off';
+
+            const bit1 = document.getElementById('bit1');
+            bit1.textContent = data.Bit1 ? 'ON' : 'OFF';
+            bit1.className = data.Bit1 ? 'status-text-on' : 'status-text-off';
+
+            const bit2 = document.getElementById('bit2');
+            bit2.textContent = data.Bit2 ? 'ON' : 'OFF';
+            bit2.className = data.Bit2 ? 'status-text-on' : 'status-text-off';
+
+            const bit3 = document.getElementById('bit3');
+            bit3.textContent = data.Bit3 ? 'ON' : 'OFF';
+            bit3.className = data.Bit3 ? 'status-text-on' : 'status-text-off';
+
+            const bit4 = document.getElementById('bit4');
+            bit4.textContent = data.Bit4 ? 'ON' : 'OFF';
+            bit4.className = data.Bit4 ? 'status-text-on' : 'status-text-off';
+
+            document.getElementById('tag-position').textContent = data.TagPosition;
+            document.getElementById('tag-index').textContent = data.TagIndex;
+
+            const positionBit0 = document.getElementById('position-bit0');
+            positionBit0.textContent = data.PositionBit0 ? 'ON' : 'OFF';
+            positionBit0.className = data.PositionBit0 ? 'status-text-on' : 'status-text-off';
+
+            const positionBit1 = document.getElementById('position-bit1');
+            positionBit1.textContent = data.PositionBit1 ? 'ON' : 'OFF';
+            positionBit1.className = data.PositionBit1 ? 'status-text-on' : 'status-text-off';
+
+            const positionBit2 = document.getElementById('position-bit2');
+            positionBit2.textContent = data.PositionBit2 ? 'ON' : 'OFF';
+            positionBit2.className = data.PositionBit2 ? 'status-text-on' : 'status-text-off';
+
+            document.getElementById('num-tags').textContent = data.NumTags;
+
+            const tagDone = document.getElementById('tag-done');
+            tagDone.textContent = data.TagDoneBuzzer ? 'Active' : 'Inactive';
+            tagDone.className = data.TagDoneBuzzer ? 'status-text-active' : 'status-text-inactive';
+
+            const eightDone = document.getElementById('eight-done');
+            eightDone.textContent = data.EightDoneBuzzer ? 'Active' : 'Inactive';
+            eightDone.className = data.EightDoneBuzzer ? 'status-text-active' : 'status-text-inactive';
+
+            // Play audio when EightDoneBuzzer transitions to true
+            if (data.EightDoneBuzzer && !lastEightDoneState) {
+                eightDoneAudio.play().catch(error => {
+                    console.error('Error playing audio:', error);
+                });
+            }
+            lastEightDoneState = data.EightDoneBuzzer; // Update state
+
+            document.getElementById('print-mode').checked = data.print_mode;
+            lastPrintMode = data.print_mode;
+
+            const tagTableBody = document.getElementById('tag-table-body');
+            tagTableBody.innerHTML = '';
+            if (!data.tag_list || data.tag_list.length === 0 || data.NumTags === 0) {
+                tagTableBody.innerHTML = '<tr><td colspan="4">No tags loaded</td></tr>';
+            } else {
+                data.tag_list.forEach((tag, index) => {
+                    if (index < data.NumTags) {
+                        let location;
+                        if (data.print_mode) {
+                            const pos = index % 4;
+                            location = `${pos + 1}, ${pos + 5}`;
+                        } else {
+                            location = (index % 8) + 1;
+                        }
+                        const row = document.createElement('tr');
+                        if (data.PrintedStatus[index]) {
+                            row.classList.add('printed');
+                        }
+                        row.innerHTML = `
+                            <td>${index + 1}</td>
+                            <td>${tag}</td>
+                            <td>${location}</td>
+                            <td>${data.PrintedStatus[index] ? 'Printed' : 'Not Printed'}</td>
+                        `;
+                        tagTableBody.appendChild(row);
+                    }
+                });
+            }
+
+            data.Web_TagPositions.forEach((value, index) => {
+                const placementBox = document.getElementById(`placement-${index + 1}`);
+                placementBox.textContent = value;
+                placementBox.classList.remove('printed');
+                if (data.tag_list && data.PrintedStatus && data.NumTags > 0) {
+                    let isPrinted = false;
+                    if (data.print_mode) {
+                        const primaryPos = index + 1;
+                        const mappedPos = primaryPos <= 4 ? primaryPos - 1 : primaryPos - 5;
+                        for (let tagIndex = 0; tagIndex < data.NumTags; tagIndex++) {
+                            const tagPosition = tagIndex % 4;
+                            if (tagPosition === mappedPos && data.PrintedStatus[tagIndex]) {
+                                isPrinted = true;
+                                break;
+                            }
+                        }
+                    } else {
+                        for (let tagIndex = 0; tagIndex < data.NumTags; tagIndex++) {
+                            const tagPosition = (tagIndex % 8) + 1;
+                            if (tagPosition === (index + 1) && data.PrintedStatus[tagIndex + data.Web_EightIndex]) {
+                                isPrinted = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (isPrinted) {
+                        placementBox.classList.add('printed');
+                    }
+                }
+            });
+        }
+
+        function sendMessage(action, value, index = null) {
+            if (ws && ws.readyState !== WebSocket.OPEN) {
+                console.error('WebSocket is not connected');
+                return;
+            }
+            const message = { action, value };
+            if (index !== null) message.index = index;
+            console.log('Sending WebSocket message:', message);
+            ws.send(JSON.stringify(message));
+        }
+
+        function appendTag() {
+            const input = document.getElementById('new-tag-number');
+            const tagValue = parseInt(input.value);
+            if (isNaN(tagValue) || tagValue < 0 || tagValue > 1023) {
+                alert('Please enter a valid tag number (0–1023).');
+                return;
+            }
+            sendMessage('append_tag', tagValue);
+        }
+
+        function startProcess() {
+            sendMessage('pulse_start', null);
+        }
+
+        function resetProcess() {
+            sendMessage('reset', null);
+            // Reset audio state on process reset
+            lastEightDoneState = false;
+            eightDoneAudio.pause();
+            eightDoneAudio.currentTime = 0; // Reset audio to start
+        }
+
+        function uploadCSV() {
+            const fileInput = document.getElementById('csv-upload');
+            if (fileInput.files.length === 0) {
+                console.error('No file selected');
+                return;
+            }
+            const formData = new FormData();
+            formData.append('file', file);
+            fetch('http://localhost:8000/upload', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('CSV upload successful:', data);
+                sendMessage('refresh', null);
+            })
+            .catch(error => console.error('CSV upload failed:', error));
+        }
+
+        document.getElementById('print-mode').addEventListener('change', (event) => {
+            const checkbox = event.target;
+            const isDuplicated = checkbox.checked;
+            const modeText = isDuplicated ? 'Duplicated' : 'Individual';
+            const confirmChange = confirm(`Are you sure you want to switch to ${modeText} mode?`);
+            if (confirmChange) {
+                sendMessage('set_print_mode', isDuplicated);
+            } else {
+                checkbox.checked = lastPrintMode;
+            }
+        });
+
+        document.getElementById('new-tag-number').addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                appendTag();
+            }
+        });
+
+        connectWebSocket();
+
+        setInterval(() => {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                console.log('Sending refresh request for status update');
+                sendMessage('refresh', null);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
