@@ -1,0 +1,516 @@
+(*
+VAR
+    TagNumber: INT;                     // Current tag value from TagList  
+    TagBinaryArray: ARRAY[0..9] OF BOOL; // 10-bit binary representation of TagNumber
+    PowersOf2: ARRAY[0..9] OF INT;      // Lookup table for powers of 2 (1, 2, 4, ..., 512)
+    TagList: ARRAY[0..7] OF INT;        // Local list of 8 tags
+    ProcessedBits: ARRAY[0..9] OF BOOL; // Track processed bits for current tag
+    BitIndex: INT;                      // Current bit index (0 to 9)
+    Channel: INT;                       // Channel number (1 to 10) for output
+    TagIndex: INT;                      // Current tag index (0 to 7)
+    Bit1: BOOL;                         // _IO_EM_DO_00: Bit 1 of 4-bit channel
+    Bit2: BOOL;                         // _IO_EM_DO_01: Bit 2
+    Bit3: BOOL;                         // _IO_EM_DO_02: Bit 3
+    Bit4: BOOL;                         // _IO_EM_DO_03: Bit 4
+    RunPulse: BOOL;                     // _IO_EM_DO_04: 500ms pulse
+    LaserPower: BOOL;                   // _IO_EM_DO_05: Laser power output
+    TagDoneBuzzer: BOOL;                // _IO_EM_DO_06: Signals tag completion
+    PowerOn: BOOL;                      // _IO_EM_DI_00: PLC power status
+    PrinterRunning: BOOL;               // _IO_EM_DI_01: Printer status
+    StartBtn: BOOL;                     // _IO_EM_DI_02: Start button
+    ResetBtn: BOOL;                     // _IO_EM_DI_03: Reset button
+    Web_NextEight: BOOL;                // _IO_EM_DI_04: Signal to start next set of tags
+    Web_StartBtn: BOOL;                 // _IO_EM_DI_05: Web-based start signal
+    LaserMode: BOOL;                    // _IO_EM_DI_11: Laser mode input
+    TagState: INT;                      // Tag state machine (0=Idle, 1=PulseDelay, 2=WaitForBit)
+    SetState: INT;                      // Set state machine (0=Idle, 1=ProcessingTag, 2=SetComplete)
+    PulseTimer: TON;                    // 500ms pulse timer
+    Delay: TON;                         // 2s delay timer
+    PulseActive: BOOL;                  // Tracks PulseTimer.IN
+    PulseNotDone: BOOL;                 // Tracks NOT PulseTimer.Q
+    LastStartBtn: BOOL;                 // Last state of StartBtn for edge detection
+    StartBtnRisingEdge: BOOL;           // Debounced StartBtn rising edge
+    LastWebStartBtn: BOOL;              // Last state of Web_StartBtn for edge detection
+    WebStartBtnRisingEdge: BOOL;        // Debounced Web_StartBtn rising edge
+    StartupFlag: BOOL;                  // Ensures stable startup
+    Web_InitComplete: BOOL;             // Tracks initialization
+    AllBitsProcessed: BOOL;             // TRUE when all TRUE bits in tag are processed
+    AllTagsProcessed: BOOL;             // TRUE when all tags are processed
+    Started: BOOL;                      // TRUE when TagNumber converted to binary
+    TagDoneProcessed: BOOL;             // TRUE when TagDoneBuzzer has been processed
+    Remainder: INT;                     // Temporary variable for binary conversion
+    NumTags: DINT;                      // Number of Tags in current set
+    IndexOutOfBounds: BOOL;             // Error flag for out-of-bounds access
+    TagPosition: DINT;                  // 8-up Layout (0~7)
+    TagPositionBinaryArray: ARRAY[0..2] OF BOOL; // 3-bit binary representation of TagPosition
+    PositionBit0: BOOL;                 // _IO_EM_DO_00: Bit 0 of 3-bit channel
+    PositionBit1: BOOL;                 // _IO_EM_DO_01: Bit 1
+    PositionBit2: BOOL;                 // _IO_EM_DO_02: Bit 2
+    EightDoneBuzzer: BOOL;              // Notify all 8-up Tags Complete
+    LastReadyForNextBit: BOOL;          // Last state of ReadyForNextBit for edge detection
+    ReadyForNextBitRisingEdge: BOOL;    // Rising edge of ReadyForNextBit
+    Web_PrintedStatus: ARRAY[0..1999] OF INT; // Track printed status of tags
+    Web_TagList: ARRAY[0..1999] OF INT; // Master tag list from webserver
+    Web_TagPositions: ARRAY[0..7] OF INT; // Web interface tag positions
+    Web_UpdateFlag: BOOL;               // Flag to sync web data
+    EightIndex: DINT;                   // Starting index in Web_TagList for current set
+    Web_EightIndex: DINT;               // Synced EightIndex for web
+    AutoAdvance: BOOL;                  // Auto-advance to next tag
+    RunDelay: TON;                      // 2s delay for auto-advance
+    Hello: INT;                         // Diagnostic variable (purpose unclear)
+END_VAR
+*)
+
+
+//IF _IO_EM_DI_01 THEN
+//	_IO_EM_DO_01 := TRUE;
+//ELSE
+//	_IO_EM_DO_01 := FALSE;
+//END_IF;
+
+
+(*
+(* Sync from WebInterface *)
+IF Web_UpdateFlag THEN
+    FOR i := 0 TO 7 DO 
+        TagList[i] := Web_TagList[i+EightIndex];
+    END_FOR;
+    NumTags := MIN(Web_NumTags, 8);
+    IF NumTags < 0 THEN
+        NumTags := 0;
+    END_IF; (* Ensure NumTags is non-negative *)
+
+	IF Web_Reset THEN
+    	Web_InitComplete := FALSE;
+		Web_Reset := FALSE;
+	END_IF;
+
+    Web_UpdateFlag := FALSE;
+END_IF;
+
+(* Map physical inputs to variables *)
+PowerOn := _IO_EM_DI_00;
+PrinterRunning := _IO_EM_DI_01;
+StartBtn := _IO_EM_DI_02;
+ResetBtn := _IO_EM_DI_03;
+ReadyForNextBit := _IO_EM_DI_04;
+LaserMode := _IO_EM_DI_11;
+
+(* Map variables to physical outputs *)
+_IO_EM_DO_00 := Bit1;
+_IO_EM_DO_01 := Bit2;
+_IO_EM_DO_02 := Bit3;
+_IO_EM_DO_03 := Bit4;
+_IO_EM_DO_04 := PositionBit0;
+_IO_EM_DO_05 := PositionBit1;
+_IO_EM_DO_06 := PositionBit2;
+
+(* Expansion Module *)
+_IO_P1_DO_00 := RunPulse;
+_IO_P1_DO_01 := TagDoneBuzzer;
+_IO_P1_DO_02 := EightDoneBuzzer;
+_IO_P1_DO_03 := LaserPower; 
+
+(* Force RunPulse and LaserPower off until startup complete *)
+IF StartupFlag THEN
+    RunPulse := FALSE;
+    LaserPower := FALSE;
+END_IF;
+
+(* Initialization *)
+IF NOT Web_InitComplete THEN
+    FOR BitIndex := 0 TO 9 DO
+        TagBinaryArray[BitIndex] := FALSE;
+        ProcessedBits[BitIndex] := FALSE;
+    END_FOR;
+    EightIndex := 0;
+    Web_EightIndex := 0;
+    (* Clear TagList *)    
+    NumTags := 0;
+    
+    FOR i := 0 TO 7 DO
+        TagList[i] := 0;
+        Web_TagPositions[i] := 0;
+    END_FOR;
+    FOR i := 0 TO 1999 DO
+        Web_PrintedStatus[i] := 0;
+        Web_TagList[i] := 0;
+    END_FOR;
+
+    PowersOf2[0] := 1;
+    PowersOf2[1] := 2;
+    PowersOf2[2] := 4;
+    PowersOf2[3] := 8;
+    PowersOf2[4] := 16;
+    PowersOf2[5] := 32;
+    PowersOf2[6] := 64;
+    PowersOf2[7] := 128;
+    PowersOf2[8] := 256;
+    PowersOf2[9] := 512;
+    TagIndex := 0;
+    TagPosition := 0;
+    TagState := 0;
+    SetState := 0;
+    RunPulse := FALSE;
+    LaserPower := FALSE;
+    TagDoneBuzzer := FALSE;
+    TagDoneProcessed := FALSE;
+    Bit1 := FALSE;
+    Bit2 := FALSE;
+    Bit3 := FALSE;
+    Bit4 := FALSE;
+    PositionBit0 := FALSE;
+    PositionBit1 := FALSE;
+    PositionBit2 := FALSE;
+    StartupFlag := FALSE;
+    Started := FALSE;
+    AllBitsProcessed := FALSE;
+    AllTagsProcessed := FALSE;
+    Web_NextEight := FALSE;
+    Web_InitComplete := TRUE;
+    LastReadyForNextBit := FALSE;
+    ReadyForNextBitRisingEdge := FALSE;
+    LastWebStartBtn := FALSE;
+    WebStartBtnRisingEdge := FALSE;
+	Web_EightIndex := 0;
+END_IF;
+
+(* Ensure startup stability *)
+IF NOT StartupFlag THEN
+    TagState := 0;
+    SetState := 0;
+    RunPulse := FALSE;
+    LaserPower := FALSE;
+    IF Web_InitComplete THEN
+        StartupFlag := TRUE;
+    END_IF;
+END_IF;
+
+(* Debounce ReadyForNextBit *)
+ReadyForNextBitRisingEdge := ReadyForNextBit AND NOT LastReadyForNextBit;
+LastReadyForNextBit := ReadyForNextBit;
+
+(* Debounce StartBtn *)
+StartBtnRisingEdge := StartBtn AND NOT LastStartBtn;
+LastStartBtn := StartBtn;
+
+(* Debounce Web_StartBtn *)
+WebStartBtnRisingEdge := Web_StartBtn AND NOT LastWebStartBtn;
+LastWebStartBtn := Web_StartBtn;
+
+(* Diagnostic: Signal if StartBtn or Web_StartBtn is stuck *)
+IF (StartBtn OR WebStartBtnRisingEdge) AND NOT StartupFlag THEN
+    TagDoneBuzzer := TRUE;
+    EXIT;
+END_IF;
+
+(* AutoAdvance Logic Delay *)
+RunDelay(IN := AutoAdvance AND NOT PrinterRunning, PT := T#2s);
+IF RunDelay.Q THEN
+    Hello := Hello + 1;
+    StartupFlag := TRUE;
+    TagDoneBuzzer := FALSE;
+    TagDoneProcessed := FALSE;
+    TagState := 1;
+    AutoAdvance := FALSE; (* Reset after triggering *)
+END_IF;
+
+(* Control Timers *)
+PulseTimer(IN := StartupFlag AND TagState = 1, PT := T#500ms);
+PulseActive := StartupFlag AND TagState = 1;
+PulseNotDone := NOT PulseTimer.Q;
+IF StartupFlag AND PulseActive AND PulseNotDone THEN
+    RunPulse := TRUE;
+    Hello := Hello + 50;
+ELSE
+    RunPulse := FALSE;
+END_IF;
+Delay(IN := StartupFlag AND TagState = 1 AND PulseTimer.Q, PT := T#2s);
+
+(* Set State Machine *)
+IF TagIndex > 7 THEN
+    IndexOutOfBounds := TRUE;
+    SetState := 0;
+    TagState := 0;
+    TagDoneBuzzer := TRUE;
+    EightDoneBuzzer := TRUE;
+    RETURN;
+END_IF; (* Added: Prevent TagIndex from exceeding 7 *)
+
+CASE SetState OF
+    0: (* Idle: Wait for Web Sync or Manual Start *)
+        IF Web_UpdateFlag OR StartBtnRisingEdge OR WebStartBtnRisingEdge THEN
+            IF NumTags > 0 THEN
+                SetState := 1;
+                TagIndex := 0;
+                TagPosition := 0;
+                Started := FALSE;
+                TagDoneProcessed := FALSE;
+                AllBitsProcessed := FALSE;
+                AllTagsProcessed := FALSE;
+                TagDoneBuzzer := FALSE;
+                EightDoneBuzzer := FALSE;
+            END_IF;
+        END_IF;
+
+    1: (* Processing Tag *)
+        EightDoneBuzzer := FALSE;
+        (* Process current tag only if not already marked as printed *)
+        IF Web_PrintedStatus[EightIndex + TagIndex] = 0 THEN
+            (* Binary conversion and bit processing handled in TagState machine *)
+            IF AllBitsProcessed AND NOT PrinterRunning AND TagDoneBuzzer OR TagList[TagIndex] < 1 THEN
+                (* Mark tag as printed and advance *)
+                Web_PrintedStatus[EightIndex + TagIndex] := 1;
+                TagDoneProcessed := TRUE;
+                TagDoneBuzzer := FALSE;
+                IF TagIndex < 7 AND TagIndex < NumTags - 1 THEN
+                    TagIndex := TagIndex + 1;
+                    TagPosition := TagPosition + 1;
+                    Started := FALSE;
+                    AutoAdvance := TRUE;
+                    AllBitsProcessed := FALSE;
+                    FOR BitIndex := 0 TO 9 DO
+                        ProcessedBits[BitIndex] := FALSE;
+                        TagBinaryArray[BitIndex] := FALSE;
+                    END_FOR;
+                ELSE
+                    EightDoneBuzzer := TRUE;
+                    IF TagIndex >= NumTags - 1 THEN
+                        AllTagsProcessed := TRUE;
+                    END_IF;
+                    SetState := 2;
+                    TagIndex := 0;
+                    TagPosition := 0;
+                END_IF;
+            END_IF;
+        ELSE
+            (* Skip already printed tag *)
+            IF TagIndex < 7 AND TagIndex < NumTags - 1 THEN
+                TagIndex := TagIndex + 1;
+                TagPosition := TagPosition + 1;
+                Started := FALSE;
+            ELSE
+                EightDoneBuzzer := TRUE;
+                IF TagIndex >= NumTags - 1 THEN
+                    AllTagsProcessed := TRUE;
+                END_IF;
+                SetState := 2;
+                TagIndex := 0;
+                TagPosition := 0;
+            END_IF;
+        END_IF;
+
+    2: (* Set Complete: Load Next 8 *)
+        IF EightDoneBuzzer AND NOT PrinterRunning THEN
+            EightIndex := EightIndex + 8;
+            IF EightIndex <= 1999 THEN
+                Web_EightIndex := EightIndex;
+                FOR i := 0 TO 7 DO
+                    IF EightIndex + i <= 1999 THEN
+                        TagList[i] := Web_TagList[EightIndex + i];
+                    ELSE
+                        TagList[i] := 0;
+                    END_IF;
+                END_FOR;
+                NumTags := MIN(Web_NumTags - EightIndex, 8);
+                IF NumTags < 0 THEN
+                    NumTags := 0;
+                END_IF;
+                FOR BitIndex := 0 TO 9 DO
+                    TagBinaryArray[BitIndex] := FALSE;
+                    ProcessedBits[BitIndex] := FALSE;
+                END_FOR;
+                TagIndex := 0;
+                TagPosition := 0;
+                TagState := 0;
+                SetState := 0;
+                RunPulse := FALSE;
+                LaserPower := FALSE;
+                TagDoneBuzzer := FALSE;
+                TagDoneProcessed := FALSE;
+                Bit1 := FALSE;
+                Bit2 := FALSE;
+                Bit3 := FALSE;
+                Bit4 := FALSE;
+                PositionBit0 := FALSE;
+                PositionBit1 := FALSE;
+                PositionBit2 := FALSE;
+                Started := FALSE;
+                AllBitsProcessed := FALSE;
+                AllTagsProcessed := FALSE;
+                Web_NextEight := FALSE;
+                LastReadyForNextBit := FALSE;
+                ReadyForNextBitRisingEdge := FALSE;
+            ELSE
+                AllTagsProcessed := TRUE;
+                SetState := 0;
+                EightDoneBuzzer := TRUE;
+                IndexOutOfBounds := TRUE;
+            END_IF;
+        END_IF;
+END_CASE;
+
+(* Binary TagNumber and TagPosition Conversion *)
+IF NOT Started AND TagIndex <= (NumTags - 1) AND TagIndex <= 7 AND SetState = 1 AND (StartBtnRisingEdge OR WebStartBtnRisingEdge OR AutoAdvance) THEN
+    (* TagNumber to Binary *)
+    TagNumber := TagList[TagIndex];
+    Remainder := TagNumber;
+    FOR BitIndex := 0 TO 9 DO
+        TagBinaryArray[9 - BitIndex] := FALSE;
+        IF Remainder >= PowersOf2[9 - BitIndex] THEN
+            TagBinaryArray[9 - BitIndex] := TRUE;
+            Remainder := Remainder - PowersOf2[9 - BitIndex];
+        END_IF;
+    END_FOR;
+    
+    (* TagPosition to Binary *)
+    Remainder := TagPosition;
+    FOR BitIndex := 0 TO 2 DO
+        TagPositionBinaryArray[2 - BitIndex] := FALSE;
+        IF Remainder >= PowersOf2[2 - BitIndex] THEN
+            TagPositionBinaryArray[2 - BitIndex] := TRUE;
+            Remainder := Remainder - PowersOf2[2 - BitIndex];
+        END_IF;
+    END_FOR;
+    
+    (* Set BinaryTagPosition Outputs to Printer *)
+    PositionBit0 := TagPositionBinaryArray[0];
+    PositionBit1 := TagPositionBinaryArray[1];
+    PositionBit2 := TagPositionBinaryArray[2];
+    
+    Started := TRUE;
+    FOR BitIndex := 0 TO 9 DO
+        ProcessedBits[BitIndex] := FALSE;
+    END_FOR;
+ELSIF TagIndex > 7 THEN
+    IndexOutOfBounds := TRUE;
+    SetState := 0;
+    TagState := 0;
+    TagDoneBuzzer := TRUE;
+END_IF;
+
+(* Tag State Machine *)
+IF TagIndex > 7 THEN
+    IndexOutOfBounds := TRUE;
+    SetState := 0;
+    TagState := 0;
+    TagDoneBuzzer := TRUE;
+    EightDoneBuzzer := TRUE;
+    RETURN;
+END_IF; (* Added: Prevent TagIndex from exceeding 7 *)
+
+IF SetState = 1 THEN
+    IF TagNumber < 1 THEN
+        TagDoneBuzzer := TRUE;
+        TagState := 0;
+    ELSE
+        FOR BitIndex := 0 TO 9 DO
+            IF BitIndex > 9 THEN
+                IndexOutOfBounds := TRUE;
+                TagDoneBuzzer := TRUE;
+                RETURN;
+            END_IF;
+
+            IF TagBinaryArray[BitIndex] AND NOT ProcessedBits[BitIndex] THEN
+                Channel := BitIndex + 1;
+                (* Map BitIndex to 4-bit binary output *)
+                CASE Channel OF
+                    1:  (* 0001 *)
+                        Bit1 := TRUE; Bit2 := FALSE; Bit3 := FALSE; Bit4 := FALSE;
+                    2:  (* 0010 *)
+                        Bit1 := FALSE; Bit2 := TRUE; Bit3 := FALSE; Bit4 := FALSE;
+                    3:  (* 0011 *)
+                        Bit1 := TRUE; Bit2 := TRUE; Bit3 := FALSE; Bit4 := FALSE;
+                    4:  (* 0100 *)
+                        Bit1 := FALSE; Bit2 := FALSE; Bit3 := TRUE; Bit4 := FALSE;
+                    5:  (* 0101 *)
+                        Bit1 := TRUE; Bit2 := FALSE; Bit3 := TRUE; Bit4 := FALSE;
+                    6:  (* 0110 *)
+                        Bit1 := FALSE; Bit2 := TRUE; Bit3 := TRUE; Bit4 := FALSE;
+                    7:  (* 0111 *)
+                        Bit1 := TRUE; Bit2 := TRUE; Bit3 := TRUE; Bit4 := FALSE;
+                    8:  (* 1000 *)
+                        Bit1 := FALSE; Bit2 := FALSE; Bit3 := FALSE; Bit4 := TRUE;
+                    9:  (* 1001 *)
+                        Bit1 := TRUE; Bit2 := FALSE; Bit3 := FALSE; Bit4 := TRUE;
+                    10: (* 1010 *)
+                        Bit1 := FALSE; Bit2 := TRUE; Bit3 := FALSE; Bit4 := TRUE;
+                END_CASE;
+
+                CASE TagState OF
+                    0: (* Idle: Wait for Start *)
+                        IF StartBtnRisingEdge OR WebStartBtnRisingEdge OR AutoAdvance THEN
+                            TagDoneBuzzer := FALSE; (* Clear on start signal *)
+                            TagDoneProcessed := FALSE; (* Reset for next tag *)
+                            TagState := 1;
+                        END_IF;
+
+                    1: (* Pulse and 2-Second Delay *)
+                        IF Delay.Q THEN
+                            IF PrinterRunning THEN
+                                TagState := 2;
+                            ELSE
+                                TagState := 0;
+                            END_IF;
+                        END_IF;
+
+                    2: (* Wait for ReadyForNextBit *)
+                        IF LaserMode AND PrinterRunning THEN
+                            LaserPower := TRUE;
+                        ELSE
+                            LaserPower := FALSE;
+                        END_IF;
+                        IF ReadyForNextBitRisingEdge THEN
+                            ProcessedBits[BitIndex] := TRUE;
+                            Bit1 := FALSE; Bit2 := FALSE; Bit3 := FALSE; Bit4 := FALSE;
+                            AllBitsProcessed := TRUE;
+                            FOR i := 0 TO 9 DO
+                                IF TagBinaryArray[i] AND NOT ProcessedBits[i] THEN
+                                    AllBitsProcessed := FALSE;
+                                    EXIT;
+                                END_IF;
+                            END_FOR;
+                            IF AllBitsProcessed THEN
+                                (* End Program Code *)
+                                Bit1 := FALSE; 
+                                Bit2 := FALSE; 
+                                Bit3 := FALSE; 
+                                Bit4 := FALSE;
+                                TagState := 0;
+                            ELSE
+                                TagState := 1;
+                            END_IF;
+                        END_IF;
+                END_CASE;
+                EXIT; (* Ensure only one bit processed per cycle *)
+            END_IF;
+        END_FOR;
+        (* Tag Complete and Print Ended *)
+        IF (NOT PrinterRunning) AND AllBitsProcessed THEN
+            TagDoneBuzzer := TRUE; (* Set on print completion *)
+            TagState := 0;
+            Hello := 300;
+        END_IF;
+    END_IF;
+ELSE
+    TagState := 0;
+    Bit1 := FALSE;
+    Bit2 := FALSE;
+    Bit3 := FALSE;
+    Bit4 := FALSE;
+END_IF;
+
+(* Clear outputs if all tags processed and not restarting *)
+IF AllTagsProcessed AND NOT Web_NextEight THEN
+    Bit1 := FALSE;
+    Bit2 := FALSE;
+    Bit3 := FALSE;
+    Bit4 := FALSE;
+    RunPulse := FALSE;
+    LaserPower := FALSE;
+    TagDoneBuzzer := TRUE;
+END_IF;
+Web_TagPosition := TagPosition;
+Web_TagIndex := TagIndex;
+
+*)

@@ -1,0 +1,325 @@
+Z Clearance Setup,5,1
+Line dispense Setup,0,0,0,0,.2,0
+Backtrack Setup,20,20,100,4
+Line Speed,5
+
+
+// Peak 1
+//Line Start,113.415,105.649,38.898
+//Arc Point,100.279,92.737,38.898
+//Line Passing,87.103,105.649,38.898
+//Arc Point,100.279,118.969,38.898
+//Line End,113.415,105.649,38.898
+
+//Line Start,163.415,105.649,38.898
+//Arc Point,150.279,92.737,38.898
+//Line Passing,137.103,105.649,38.898
+//Arc Point,150.279,118.969,38.898
+//Line End,163.415,105.649,38.898
+
+// Peak 2
+//Line Start,112.302,106.223,38.898
+//Arc Point,100.612,94.33,38.898
+//Line Passing,89.083,106.223,38.898
+//Arc Point,100.612,118.087,38.898
+//Line End,112.302,106.223,38.898
+
+//Line Start,162.302,106.223,38.898
+//Arc Point,150.612,94.33,38.898
+//Line Passing,139.083,106.223,38.898
+//Arc Point,150.612,118.087,38.898
+//Line End,162.302,106.223,38.898
+
+// Peak 3
+//Line Start,110.94,106.284,38.898
+//Arc Point,100.614,95.742,38.898
+//Line Passing,90.271,106.284,38.898
+//Arc Point,100.614,116.78,38.898
+//Line End,110.94,106.284,38.898
+
+//Line Start,160.94,106.284,38.898
+//Arc Point,150.614,95.742,38.898
+//Line Passing,140.271,106.284,38.898
+//Arc Point,150.614,116.78,38.898
+//Line End,160.94,106.284,38.898
+
+// Peak 4
+//Line Start,109.806,106.221,38.898
+//Arc Point,100.587,97.078,38.898
+//Line Passing,91.476,106.221,38.898
+//Arc Point,100.587,115.373,38.898
+//Line End,109.806,106.221,38.898
+
+//Line Start,159.806,106.221,38.898
+//Arc Point,150.587,97.078,38.898
+//Line Passing,141.476,106.221,38.898
+//Arc Point,150.587,115.373,38.898
+//Line End,159.806,106.221,38.898
+
+// Peak 5
+//Line Start,108.786,106.126,38.898
+//Arc Point,100.786,98.098,38.898
+//Line Passing,92.521,106.126,38.898
+//Arc Point,100.786,114.338,38.898
+//Line End,108.786,106.126,38.898
+
+//Line Start,158.786,106.126,38.898
+//Arc Point,150.786,98.098,38.898
+//Line Passing,142.521,106.126,38.898
+//Arc Point,150.786,114.338,38.898
+//Line End,158.786,106.126,38.898
+
+// Peak 6
+//Line Start,107.899,106.256,38.898
+//Arc Point,100.743,99.065,38.898
+//Line Passing,93.446,106.256,38.898
+//Arc Point,100.743,113.439,38.898
+//Line End,107.899,106.256,38.898
+
+//Line Start,157.899,106.256,38.898
+//Arc Point,150.743,99.065,38.898
+//Line Passing,143.446,106.256,38.898
+//Arc Point,150.743,113.439,38.898
+//Line End,157.899,106.256,38.898
+
+// Peak 7
+//Line Start,106.968,106.105,38.898
+//Arc Point,100.715,99.782,38.898
+//Line Passing,94.171,106.105,38.898
+//Arc Point,100.715,112.56,38.898
+//Line End,106.968,106.105,38.898
+
+//Line Start,156.968,106.105,38.898
+//Arc Point,150.715,99.782,38.898
+//Line Passing,144.171,106.105,38.898
+//Arc Point,150.715,112.56,38.898
+//Line End,156.968,106.105,38.898
+
+// Peak 8
+//Line Start,106.125,106,38.898
+//Arc Point,100.498,100.488,38.898
+//Line Passing,94.77,106,38.898
+//Arc Point,100.498,111.851,38.898
+//Line End,106.125,106,38.898
+
+//Line Start,131.125,126,38.898
+//Arc Point,125.498,120.488,38.898
+//Line Passing,119.77,126,38.898
+//Arc Point,125.498,131.851,38.898
+//Line End,131.125,126,38.898
+
+//Line Start,131.125,86,38.898
+//Arc Point,125.498,80.488,38.898
+//Line Passing,119.77,86,38.898
+//Arc Point,125.498,91.851,38.898
+//Line End,131.125,86,38.898
+
+//Line Start,156.125,106,38.898
+//Arc Point,150.498,100.488,38.898
+//Line Passing,144.77,106,38.898
+//Arc Point,150.498,111.851,38.898
+//Line End,156.125,106,38.898
+
+// Peak 9
+//Line Start,105.575,106.215,38.898
+//Arc Point,100.624,101.131,38.898
+//Line Passing,95.497,106.215,38.898
+//Arc Point,100.624,111.177,38.898
+//Line End,105.575,106.215,38.898
+
+//Line Start,130.575,126.215,38.898
+//Arc Point,125.624,121.131,38.898
+//Line Passing,120.497,126.215,38.898
+//Arc Point,125.624,131.177,38.898
+//Line End,130.575,126.215,38.898
+
+//Line Start,130.575,86.215,38.898
+//Arc Point,125.624,81.131,38.898
+//Line Passing,120.497,86.215,38.898
+//Arc Point,125.624,91.177,38.898
+//Line End,130.575,86.215,38.898
+
+//Line Start,155.575,106.215,38.898
+//Arc Point,150.624,101.131,38.898
+//Line Passing,145.497,106.215,38.898
+//Arc Point,150.624,111.177,38.898
+//Line End,155.575,106.215,38.898
+
+// Peak 10
+Line Start,104.979,106.24,38.898
+Arc Point,100.541,101.817,38.898
+Line Passing,96.04,106.24,38.898
+Arc Point,100.541,110.739,38.898
+Line End,104.979,106.24,38.898
+
+Line Start,129.979,126.24,38.898
+Arc Point,125.541,121.817,38.898
+Line Passing,121.04,126.24,38.898
+Arc Point,125.541,130.739,38.898
+Line End,129.979,126.24,38.898
+
+Line Start,129.979,86.24,38.898
+Arc Point,125.541,81.817,38.898
+Line Passing,121.04,86.24,38.898
+Arc Point,125.541,90.739,38.898
+Line End,129.979,86.24,38.898
+
+Line Start,154.979,106.24,38.898
+Arc Point,150.541,101.817,38.898
+Line Passing,146.04,106.24,38.898
+Arc Point,150.541,110.739,38.898
+Line End,154.979,106.24,38.898
+
+Park Position
+
+[option]
+LaserEnable=1
+isGray=0
+colorR=0
+hasDrop=0
+gap_spline=0
+DoffsetX=0
+DoffsetY=0
+isInch=0
+fastMatch=0
+alarmEnable=0
+alarmX=0
+alarmY=0
+smallZ=0
+alarmZ=0
+ringMark=0
+lightDefault=0
+lightOffset=0
+distantScaleX=0
+distantScaleY=0
+weightGlue=0
+weightAmount=0
+weightSecond=0
+weightVoltage=0
+weighAirBig=0
+colorG=0
+weightX=0
+weightY=0
+weightZ=0
+colorB=0
+matchPixel=1
+skip=0
+screenOffset=0
+evenOffset=0
+LightHighX=68.24
+LightHighY=127.904
+LightHighZ=24.096
+suckLocateX=0
+suckLocateY=0
+suckLocateZ=0
+LightDistance=0
+homeBeforeRun=0
+music=0
+detectLength=10
+thick=0
+baseSubtract=5.957
+pinTouch=34.079
+highSubtract=2.206
+LaserLocateX=45.583
+LaserLocateY=147.029
+LaserLocateZ=29.021
+absoluteZ=30.0529997787476
+tipOffsetX=0
+tipOffsetY=0
+tipOffsetZ=0
+gluePutTime=0
+CCDPixelScaleX=96.905
+CCDPixelScaleY=97.94432
+CCDPixelScaleX1=100
+CCDPixelScaleY1=100
+CCDFocusHeight=0
+XYMoveSpeed=100
+ZMoveSpeed=50
+UMoveSpeed=90
+tipHomeX=0
+tipHomeY=0
+tipHomeZ=0
+tipHomeU=0
+tipAdjustX=16.876
+tipAdjustY=163.81
+tipAdjustZ=30.102
+GlueInterval=10
+outGlueTime=1
+outGlueEnable=0
+HomePark=0
+MaximumAmount=0
+NowCountWarn=0
+GlueTimeWarn=0
+UVwait=0
+move_acc=200
+vector_acc=200
+LaserH=0
+LaserL=0
+LaserLimitEnable=0
+LaserProfileXStep=200
+LaserProfileYMax=5
+LaserProfileYMin=-5
+LaserProfileMax=0
+LaserProfileMin=0
+LaserProfileSkipErr=0
+LaserProfileMaxValue=5
+LaserProfileMinValue=-5
+LaserProfileAction=0
+QA_imagesize=0
+QA_light=0
+QA_shutter=0
+QA_whitebalance=0
+score=0
+lensX=71.94
+lensY=182.957
+lensZ=24.807
+glueScore=0.1
+findGlueTime=0.2
+tailGlueTime=0.2
+offsetMark=0
+circle1=0
+circle2=0
+hs_x=0
+hs_y=0
+hs_z=0
+hs_initialz=0
+tipX2=0
+tipY2=0
+tipZ2=0
+ccdX2=0
+ccdY2=0
+ccdZ2=0
+tipX=18.934
+tipY=180.767
+tipZ=36.285
+cameraX=-1.241
+cameraY=-38.84399
+cameraZ=0
+offsetGlueOut=0
+focus=27.655
+findDelay=0.2
+SearchRangeOrgX0=0
+SearchRangeOrgY0=0
+SearchRangeWidth0=640
+SearchRangeHeight0=480
+SearchRangeOrgX1=0
+SearchRangeOrgY1=0
+SearchRangeWidth1=0
+SearchRangeHeight1=0
+detail=0
+bright=0=0
+exposure=625=0
+gain=363=0
+pan=8=0
+shutter=814=0
+gamma=1024
+red=550
+blue=810
+LastestTipOffsetX=0
+LastestTipOffsetY=0
+LastestTipOffsetZ=0
+hs_in=8
+hs_out=5
+hs_limit=10
+hs_speed=0
+mminch=0

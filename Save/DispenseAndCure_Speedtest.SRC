@@ -1,0 +1,366 @@
+Label,2
+Laser Height,142.954,49.417,30.036,0.25
+Step & Repeat X,20,20,4,3,1,10002
+Laser Plane,1
+
+
+// Pos 1,1
+Line Speed,6
+Multi Needle,1
+Call Pattern,90.98,85.645,37.9,1
+
+Line Speed,6
+Multi Needle,2
+Call Pattern,39.475,108.299,10,1
+
+
+// Pos 2,1
+Line Speed,6
+Multi Needle,1
+Call Pattern,100.98,85.645,37.9,1
+
+Line Speed,7
+Multi Needle,2
+Call Pattern,49.475,108.299,10,1
+
+
+// Pos 3,1
+Line Speed,6
+Multi Needle,1
+Call Pattern,110.98,85.645,37.9,1
+
+Line Speed,8
+Multi Needle,2
+Call Pattern,59.475,108.299,10,1
+
+
+// Pos 4,1
+Line Speed,6
+Multi Needle,1
+Call Pattern,120.98,85.645,37.9,1
+
+Line Speed,9
+Multi Needle,2
+Call Pattern,69.475,108.299,10,1
+
+
+// Pos 5,1
+Line Speed,6
+Multi Needle,1
+Call Pattern,130.98,85.645,37.9,1
+
+Line Speed,10
+Multi Needle,2
+Call Pattern,79.475,108.299,10,1
+
+
+// Pos 5,2
+Line Speed,7
+Multi Needle,1
+Call Pattern,130.98,95.645,37.9,1
+
+Line Speed,10
+Multi Needle,2
+Call Pattern,79.475,118.299,10,1
+
+
+// Pos 4,2
+Line Speed,7
+Multi Needle,1
+Call Pattern,120.98,95.645,37.9,1
+
+Line Speed,9
+Multi Needle,2
+Call Pattern,69.475,118.299,10,1
+
+
+// 3,2
+Line Speed,7
+Multi Needle,1
+Call Pattern,110.98,95.645,37.9,1
+
+Line Speed,8
+Multi Needle,2
+Call Pattern,59.475,118.299,10,1
+
+
+// Pos 2,2
+Line Speed,7
+Multi Needle,1
+Call Pattern,100.98,95.645,37.9,1
+
+Line Speed,7
+Multi Needle,2
+Call Pattern,49.475,118.299,10,1
+
+
+// Pos 1,2
+Line Speed,7
+Multi Needle,1
+Call Pattern,90.98,95.645,37.9,1
+
+Line Speed,6
+Multi Needle,2
+Call Pattern,39.475,118.299,10,1
+
+
+// Pos 1,3
+Line Speed,8
+Multi Needle,1
+Call Pattern,90.98,105.645,37.9,1
+
+Line Speed,6
+Multi Needle,2
+Call Pattern,39.475,128.299,10,1
+
+
+// Pos 2,3
+Line Speed,8
+Multi Needle,1
+Call Pattern,100.98,105.645,37.9,1
+
+Line Speed,7
+Multi Needle,2
+Call Pattern,49.475,128.299,10,1
+
+
+// Pos 3,3
+Line Speed,8
+Multi Needle,1
+Call Pattern,110.98,105.645,37.9,1
+
+Line Speed,8
+Multi Needle,2
+Call Pattern,59.475,128.299,10,1
+
+
+// Pos 4,3
+Line Speed,8
+Multi Needle,1
+Call Pattern,120.98,105.645,37.9,1
+
+Line Speed,9
+Multi Needle,2
+Call Pattern,69.475,128.299,10,1
+
+
+// Pos 5,3
+Line Speed,8
+Multi Needle,1
+Call Pattern,130.98,105.645,37.9,1
+
+Line Speed,10
+Multi Needle,2
+Call Pattern,79.475,128.299,10,1
+
+
+// Pos 5,4
+Line Speed,9
+Multi Needle,1
+Call Pattern,130.98,115.645,37.9,1
+
+Line Speed,10
+Multi Needle,2
+Call Pattern,79.475,138.299,10,1
+
+
+// Pos 4,4
+Line Speed,9
+Multi Needle,1
+Call Pattern,120.98,115.645,37.9,1
+
+Line Speed,9
+Multi Needle,2
+Call Pattern,69.475,138.299,10,1
+
+
+// Pos 3,4
+Line Speed,9
+Multi Needle,1
+Call Pattern,110.98,115.645,37.9,1
+
+Line Speed,8
+Multi Needle,2
+Call Pattern,59.475,138.299,10,1
+
+
+// Pos 2,4
+Line Speed,9
+Multi Needle,1
+Call Pattern,100.98,115.645,37.9,1
+
+Line Speed,7
+Multi Needle,2
+Call Pattern,49.475,138.299,10,1
+
+
+// Pos 1,4
+Line Speed,9
+Multi Needle,1
+Call Pattern,90.98,115.645,37.9,1
+
+Line Speed,6
+Multi Needle,2
+Call Pattern,39.475,138.299,10,1
+
+
+End Program
+
+
+Label,1
+Circle,0,0,0,5,0,360
+End Pattern
+
+[option]
+LaserEnable=1
+isGray=0
+colorR=0
+hasDrop=0
+gap_spline=0
+DoffsetX=0
+DoffsetY=0
+isInch=0
+fastMatch=0
+alarmEnable=0
+alarmX=0
+alarmY=0
+smallZ=0
+alarmZ=0
+ringMark=0
+lightDefault=0
+lightOffset=0
+distantScaleX=0
+distantScaleY=0
+weightGlue=0
+weightAmount=0
+weightSecond=0
+weightVoltage=0
+weighAirBig=0
+colorG=0
+weightX=0
+weightY=0
+weightZ=0
+colorB=0
+matchPixel=1
+skip=0
+screenOffset=0
+evenOffset=0
+LightHighX=67.461
+LightHighY=126.751
+LightHighZ=24.136
+suckLocateX=0
+suckLocateY=0
+suckLocateZ=0
+LightDistance=0
+homeBeforeRun=0
+music=0
+detectLength=10
+thick=0
+baseSubtract=5.9
+pinTouch=0
+highSubtract=0
+LaserLocateX=45.778
+LaserLocateY=146.609
+LaserLocateZ=29.065
+absoluteZ=30.0360000953674
+tipOffsetX=0
+tipOffsetY=0
+tipOffsetZ=0
+gluePutTime=0
+CCDPixelScaleX=96.905
+CCDPixelScaleY=97.94432
+CCDPixelScaleX1=100
+CCDPixelScaleY1=100
+CCDFocusHeight=0
+XYMoveSpeed=100
+ZMoveSpeed=50
+UMoveSpeed=90
+tipHomeX=0
+tipHomeY=0
+tipHomeZ=0
+tipHomeU=0
+tipAdjustX=16.876
+tipAdjustY=163.81
+tipAdjustZ=30.102
+GlueInterval=10
+outGlueTime=1
+outGlueEnable=0
+HomePark=0
+MaximumAmount=0
+NowCountWarn=0
+GlueTimeWarn=0
+UVwait=0
+move_acc=200
+vector_acc=200
+LaserH=0
+LaserL=0
+LaserLimitEnable=0
+LaserProfileXStep=200
+LaserProfileYMax=5
+LaserProfileYMin=-5
+LaserProfileMax=0
+LaserProfileMin=0
+LaserProfileSkipErr=0
+LaserProfileMaxValue=5
+LaserProfileMinValue=-5
+LaserProfileAction=0
+QA_imagesize=0
+QA_light=0
+QA_shutter=0
+QA_whitebalance=0
+score=0
+lensX=149.125
+lensY=39.915
+lensZ=28.844
+glueScore=1
+findGlueTime=0
+tailGlueTime=0
+offsetMark=0
+circle1=0
+circle2=0
+hs_x=0
+hs_y=0
+hs_z=0
+hs_initialz=0
+tipX2=0
+tipY2=0
+tipZ2=0
+ccdX2=0
+ccdY2=0
+ccdZ2=0
+tipX=44.545
+tipY=60.129
+tipZ=0
+cameraX=-1.136
+cameraY=-38.73201
+cameraZ=1.763
+offsetGlueOut=10
+focus=27.655
+findDelay=0.2
+SearchRangeOrgX0=0
+SearchRangeOrgY0=0
+SearchRangeWidth0=640
+SearchRangeHeight0=480
+SearchRangeOrgX1=0
+SearchRangeOrgY1=0
+SearchRangeWidth1=0
+SearchRangeHeight1=0
+detail=0
+bright=0=0
+exposure=625=0
+gain=363=0
+pan=8=0
+shutter=814=0
+gamma=1024
+red=550
+blue=810
+lvMultiTip=1~12~18.637,182.514,34.981~71.712,184.954,25.44~0~0~0~0~0~33.09~0.000:0.000:0.000
+lvMultiTip=2~1~44.545,60.129,0~149.125,39.915,28.844~0~0~1~10~0~0~0.000:0.000:0.000
+LastestTipOffsetX=0
+LastestTipOffsetY=0
+LastestTipOffsetZ=0
+hs_in=8
+hs_out=5
+hs_limit=10
+hs_speed=0
+mminch=0

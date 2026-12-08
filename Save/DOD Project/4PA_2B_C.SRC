@@ -1,0 +1,476 @@
+Z Clearance Setup,5,1
+Line dispense Setup,0.5,0,0,0,0.2,0
+Backtrack Setup,15,15,100,4
+Line Speed,1
+
+Line Start,111.695,127.598,18.361
+Line Passing,94.845,127.598,18.361
+Line Passing,94.845,121.748,18.361
+Line Passing,95.695,121.748,18.361
+Line Passing,95.695,126.748,18.361
+Line Passing,110.845,126.748,18.361
+Line Passing,110.845,111.598,18.361
+Line Passing,95.695,111.598,18.361
+Line Passing,95.695,116.598,18.361
+Line Passing,94.845,116.598,18.361
+Line Passing,94.845,110.748,18.361
+Line Passing,111.695,110.748,18.361
+Line Passing,111.695,127.598,18.361
+Line Passing,94.995,127.448,18.361
+Line Passing,94.995,121.898,18.361
+Line Passing,95.545,121.898,18.361
+Line Passing,95.545,126.898,18.361
+Line Passing,110.995,126.898,18.361
+Line Passing,110.995,111.448,18.361
+Line Passing,95.545,111.448,18.361
+Line Passing,95.545,116.448,18.361
+Line Passing,94.995,116.448,18.361
+Line Passing,94.995,110.898,18.361
+Line Passing,111.545,110.898,18.361
+Line Passing,111.545,127.448,18.361
+Line Passing,95.145,127.298,18.361
+Line Passing,95.145,122.048,18.361
+Line Passing,95.395,122.048,18.361
+Line Passing,95.395,127.048,18.361
+Line Passing,111.145,127.048,18.361
+Line Passing,111.145,111.298,18.361
+Line Passing,95.395,111.298,18.361
+Line Passing,95.395,116.298,18.361
+Line Passing,95.145,116.298,18.361
+Line Passing,95.145,111.048,18.361
+Line Passing,111.395,111.048,18.361
+Line End,111.395,127.298,18.361
+Line Start,96.845,121.598,18.361
+Line Passing,96.845,116.748,18.361
+Line Passing,97.695,116.748,18.361
+Line Passing,97.695,121.598,18.361
+Line Passing,96.845,121.598,18.361
+Line Passing,96.995,116.898,18.361
+Line Passing,97.545,116.898,18.361
+Line Passing,97.545,121.448,18.361
+Line Passing,96.995,121.448,18.361
+Line Passing,97.145,117.048,18.361
+Line Passing,97.395,117.048,18.361
+Line Passing,97.395,121.298,18.361
+Line End,97.145,121.298,18.361
+Line Start,92.845,121.598,18.361
+Line Passing,92.845,116.748,18.361
+Line Passing,93.695,116.748,18.361
+Line Passing,93.695,121.598,18.361
+Line Passing,92.845,121.598,18.361
+Line Passing,92.995,116.898,18.361
+Line Passing,93.545,116.898,18.361
+Line Passing,93.545,121.448,18.361
+Line Passing,92.995,121.448,18.361
+Line Passing,93.145,117.048,18.361
+Line Passing,93.395,117.048,18.361
+Line Passing,93.395,121.298,18.361
+Line End,93.145,121.298,18.361
+Line Start,125.915,154.706,18.361
+Line Passing,111.065,154.706,18.361
+Line Passing,111.065,148.356,18.361
+Line Passing,111.915,148.356,18.361
+Line Passing,111.915,153.856,18.361
+Line Passing,125.065,153.856,18.361
+Line Passing,125.065,140.706,18.361
+Line Passing,111.915,140.706,18.361
+Line Passing,111.915,146.206,18.361
+Line Passing,111.065,146.206,18.361
+Line Passing,111.065,139.856,18.361
+Line Passing,125.915,139.856,18.361
+Line Passing,125.915,154.706,18.361
+Line Passing,111.215,154.556,18.361
+Line Passing,111.215,148.506,18.361
+Line Passing,111.765,148.506,18.361
+Line Passing,111.765,154.006,18.361
+Line Passing,125.215,154.006,18.361
+Line Passing,125.215,140.556,18.361
+Line Passing,111.765,140.556,18.361
+Line Passing,111.765,146.056,18.361
+Line Passing,111.215,146.056,18.361
+Line Passing,111.215,140.006,18.361
+Line Passing,125.765,140.006,18.361
+Line Passing,125.765,154.556,18.361
+Line Passing,111.365,154.406,18.361
+Line Passing,111.365,148.656,18.361
+Line Passing,111.615,148.656,18.361
+Line Passing,111.615,154.156,18.361
+Line Passing,125.365,154.156,18.361
+Line Passing,125.365,140.406,18.361
+Line Passing,111.615,140.406,18.361
+Line Passing,111.615,145.906,18.361
+Line Passing,111.365,145.906,18.361
+Line Passing,111.365,140.156,18.361
+Line Passing,125.615,140.156,18.361
+Line End,125.615,154.406,18.361
+Line Start,108.065,148.206,18.361
+Line Passing,108.065,146.356,18.361
+Line Passing,108.915,146.356,18.361
+Line Passing,108.915,148.206,18.361
+Line Passing,108.065,148.206,18.361
+Line Passing,108.215,146.506,18.361
+Line Passing,108.765,146.506,18.361
+Line Passing,108.765,148.056,18.361
+Line Passing,108.215,148.056,18.361
+Line Passing,108.365,146.656,18.361
+Line Passing,108.615,146.656,18.361
+Line Passing,108.615,147.906,18.361
+Line End,108.365,147.906,18.361
+Line Start,114.065,148.206,18.361
+Line Passing,114.065,146.356,18.361
+Line Passing,114.915,146.356,18.361
+Line Passing,114.915,148.206,18.361
+Line Passing,114.065,148.206,18.361
+Line Passing,114.215,146.506,18.361
+Line Passing,114.765,146.506,18.361
+Line Passing,114.765,148.056,18.361
+Line Passing,114.215,148.056,18.361
+Line Passing,114.365,146.656,18.361
+Line Passing,114.615,146.656,18.361
+Line Passing,114.615,147.906,18.361
+Line End,114.365,147.906,18.361
+Line Start,140.217,125.755,18.361
+Line Passing,126.367,125.755,18.361
+Line Passing,126.367,121.905,18.361
+Line Passing,127.217,121.905,18.361
+Line Passing,127.217,124.905,18.361
+Line Passing,139.367,124.905,18.361
+Line Passing,139.367,112.755,18.361
+Line Passing,127.217,112.755,18.361
+Line Passing,127.217,115.755,18.361
+Line Passing,126.367,115.755,18.361
+Line Passing,126.367,111.905,18.361
+Line Passing,140.217,111.905,18.361
+Line Passing,140.217,125.755,18.361
+Line Passing,126.517,125.605,18.361
+Line Passing,126.517,122.055,18.361
+Line Passing,127.067,122.055,18.361
+Line Passing,127.067,125.055,18.361
+Line Passing,139.517,125.055,18.361
+Line Passing,139.517,112.605,18.361
+Line Passing,127.067,112.605,18.361
+Line Passing,127.067,115.605,18.361
+Line Passing,126.517,115.605,18.361
+Line Passing,126.517,112.055,18.361
+Line Passing,140.067,112.055,18.361
+Line Passing,140.067,125.605,18.361
+Line Passing,126.667,125.455,18.361
+Line Passing,126.667,122.205,18.361
+Line Passing,126.917,122.205,18.361
+Line Passing,126.917,125.205,18.361
+Line Passing,139.667,125.205,18.361
+Line Passing,139.667,112.455,18.361
+Line Passing,126.917,112.455,18.361
+Line Passing,126.917,115.455,18.361
+Line Passing,126.667,115.455,18.361
+Line Passing,126.667,112.205,18.361
+Line Passing,139.917,112.205,18.361
+Line End,139.917,125.455,18.361
+Line Start,124.367,121.755,18.361
+Line Passing,124.367,115.905,18.361
+Line Passing,125.217,115.905,18.361
+Line Passing,125.217,121.755,18.361
+Line Passing,124.367,121.755,18.361
+Line Passing,124.517,116.055,18.361
+Line Passing,125.067,116.055,18.361
+Line Passing,125.067,121.605,18.361
+Line Passing,124.517,121.605,18.361
+Line Passing,124.667,116.205,18.361
+Line Passing,124.917,116.205,18.361
+Line Passing,124.917,121.455,18.361
+Line End,124.667,121.455,18.361
+Line Start,128.367,121.755,18.361
+Line Passing,128.367,115.905,18.361
+Line Passing,129.217,115.905,18.361
+Line Passing,129.217,121.755,18.361
+Line Passing,128.367,121.755,18.361
+Line Passing,128.517,116.055,18.361
+Line Passing,129.067,116.055,18.361
+Line Passing,129.067,121.605,18.361
+Line Passing,128.517,121.605,18.361
+Line Passing,128.667,116.205,18.361
+Line Passing,128.917,116.205,18.361
+Line Passing,128.917,121.455,18.361
+Line End,128.667,121.455,18.361
+Line Start,167.958,125.277,18.361
+Line Passing,155.608,125.277,18.361
+Line Passing,155.608,121.677,18.361
+Line Passing,156.458,121.677,18.361
+Line Passing,156.458,124.427,18.361
+Line Passing,167.108,124.427,18.361
+Line Passing,167.108,113.777,18.361
+Line Passing,156.458,113.777,18.361
+Line Passing,156.458,116.527,18.361
+Line Passing,155.608,116.527,18.361
+Line Passing,155.608,112.927,18.361
+Line Passing,167.958,112.927,18.361
+Line Passing,167.958,125.277,18.361
+Line Passing,155.758,125.127,18.361
+Line Passing,155.758,121.827,18.361
+Line Passing,156.308,121.827,18.361
+Line Passing,156.308,124.577,18.361
+Line Passing,167.258,124.577,18.361
+Line Passing,167.258,113.627,18.361
+Line Passing,156.308,113.627,18.361
+Line Passing,156.308,116.377,18.361
+Line Passing,155.758,116.377,18.361
+Line Passing,155.758,113.077,18.361
+Line Passing,167.808,113.077,18.361
+Line Passing,167.808,125.127,18.361
+Line Passing,155.908,124.977,18.361
+Line Passing,155.908,121.977,18.361
+Line Passing,156.158,121.977,18.361
+Line Passing,156.158,124.727,18.361
+Line Passing,167.408,124.727,18.361
+Line Passing,167.408,113.477,18.361
+Line Passing,156.158,113.477,18.361
+Line Passing,156.158,116.227,18.361
+Line Passing,155.908,116.227,18.361
+Line Passing,155.908,113.227,18.361
+Line Passing,167.658,113.227,18.361
+Line End,167.658,124.977,18.361
+Line Start,156.533,121.603,18.361
+Line End,155.533,121.603,18.361
+Line Start,153.608,121.527,18.361
+Line Passing,153.608,116.677,18.361
+Line Passing,154.458,116.677,18.361
+Line Passing,154.458,121.527,18.361
+Line Passing,153.608,121.527,18.361
+Line Passing,153.758,116.827,18.361
+Line Passing,154.308,116.827,18.361
+Line Passing,154.308,121.377,18.361
+Line Passing,153.758,121.377,18.361
+Line Passing,153.908,116.977,18.361
+Line Passing,154.158,116.977,18.361
+Line Passing,154.158,121.227,18.361
+Line End,153.908,121.227,18.361
+Line Start,157.608,121.527,18.361
+Line Passing,157.608,116.677,18.361
+Line Passing,158.458,116.677,18.361
+Line Passing,158.458,121.527,18.361
+Line Passing,157.608,121.527,18.361
+Line Passing,157.758,116.827,18.361
+Line Passing,158.308,116.827,18.361
+Line Passing,158.308,121.377,18.361
+Line Passing,157.758,121.377,18.361
+Line Passing,157.908,116.977,18.361
+Line Passing,158.158,116.977,18.361
+Line Passing,158.158,121.227,18.361
+Line End,157.908,121.227,18.361
+Line Start,143.198,148.089,18.361
+Line Passing,143.198,146.239,18.361
+Line Passing,144.048,146.239,18.361
+Line Passing,144.048,148.089,18.361
+Line Passing,143.198,148.089,18.361
+Line Passing,143.348,146.389,18.361
+Line Passing,143.898,146.389,18.361
+Line Passing,143.898,147.939,18.361
+Line Passing,143.348,147.939,18.361
+Line Passing,143.498,146.539,18.361
+Line Passing,143.748,146.539,18.361
+Line Passing,143.748,147.789,18.361
+Line End,143.498,147.789,18.361
+Line Start,155.048,154.589,18.361
+Line Passing,140.198,154.589,18.361
+Line Passing,140.198,148.239,18.361
+Line Passing,141.048,148.239,18.361
+Line Passing,141.048,153.739,18.361
+Line Passing,154.198,153.739,18.361
+Line Passing,154.198,140.589,18.361
+Line Passing,141.048,140.589,18.361
+Line Passing,141.048,146.089,18.361
+Line Passing,140.198,146.089,18.361
+Line Passing,140.198,139.739,18.361
+Line Passing,155.048,139.739,18.361
+Line Passing,155.048,154.589,18.361
+Line Passing,140.348,154.439,18.361
+Line Passing,140.348,148.389,18.361
+Line Passing,140.898,148.389,18.361
+Line Passing,140.898,153.889,18.361
+Line Passing,154.348,153.889,18.361
+Line Passing,154.348,140.439,18.361
+Line Passing,140.898,140.439,18.361
+Line Passing,140.898,145.939,18.361
+Line Passing,140.348,145.939,18.361
+Line Passing,140.348,139.889,18.361
+Line Passing,154.898,139.889,18.361
+Line Passing,154.898,154.439,18.361
+Line Passing,140.498,154.289,18.361
+Line Passing,140.498,148.539,18.361
+Line Passing,140.748,148.539,18.361
+Line Passing,140.748,154.039,18.361
+Line Passing,154.498,154.039,18.361
+Line Passing,154.498,140.289,18.361
+Line Passing,140.748,140.289,18.361
+Line Passing,140.748,145.789,18.361
+Line Passing,140.498,145.789,18.361
+Line Passing,140.498,140.039,18.361
+Line Passing,154.748,140.039,18.361
+Line End,154.748,154.289,18.361
+Line Start,137.198,148.089,18.361
+Line Passing,137.198,146.239,18.361
+Line Passing,138.048,146.239,18.361
+Line Passing,138.048,148.089,18.361
+Line Passing,137.198,148.089,18.361
+Line Passing,137.348,146.389,18.361
+Line Passing,137.898,146.389,18.361
+Line Passing,137.898,147.939,18.361
+Line Passing,137.348,147.939,18.361
+Line Passing,137.498,146.539,18.361
+Line Passing,137.748,146.539,18.361
+Line Passing,137.748,147.789,18.361
+Line End,137.498,147.789,18.361
+
+Park Position
+
+[option]
+LaserEnable=1
+isGray=0
+colorR=0
+hasDrop=0
+gap_spline=0
+DoffsetX=0
+DoffsetY=0
+isInch=0
+fastMatch=0
+alarmEnable=0
+alarmX=0
+alarmY=0
+smallZ=0
+alarmZ=0
+ringMark=0
+lightDefault=0
+lightOffset=0
+distantScaleX=0
+distantScaleY=0
+weightGlue=0
+weightAmount=0
+weightSecond=0
+weightVoltage=0
+weighAirBig=0
+colorG=0
+weightX=0
+weightY=0
+weightZ=0
+colorB=0
+matchPixel=1
+skip=0
+screenOffset=0
+evenOffset=0
+LightHighX=68.779
+LightHighY=128.271
+LightHighZ=6.551
+suckLocateX=0
+suckLocateY=0
+suckLocateZ=0
+LightDistance=0
+homeBeforeRun=0
+music=0
+detectLength=10
+thick=0
+baseSubtract=1.473
+pinTouch=18.566
+highSubtract=-2.786
+LaserLocateX=73.991
+LaserLocateY=142.607
+LaserLocateZ=11.905
+absoluteZ=8.02400004959106
+tipOffsetX=0
+tipOffsetY=0
+tipOffsetZ=0
+gluePutTime=0
+CCDPixelScaleX=97.75395
+CCDPixelScaleY=100.4549
+CCDPixelScaleX1=100
+CCDPixelScaleY1=100
+CCDFocusHeight=0
+XYMoveSpeed=100
+ZMoveSpeed=50
+UMoveSpeed=90
+tipHomeX=0
+tipHomeY=0
+tipHomeZ=0
+tipHomeU=0
+tipAdjustX=17.374
+tipAdjustY=164.091
+tipAdjustZ=18.065
+GlueInterval=10
+outGlueTime=1
+outGlueEnable=0
+HomePark=0
+MaximumAmount=0
+NowCountWarn=0
+GlueTimeWarn=0
+UVwait=0
+move_acc=200
+vector_acc=200
+LaserH=20.5
+LaserL=0
+LaserLimitEnable=1
+LaserProfileXStep=200
+LaserProfileYMax=5
+LaserProfileYMin=-5
+LaserProfileMax=0
+LaserProfileMin=0
+LaserProfileSkipErr=0
+LaserProfileMaxValue=5
+LaserProfileMinValue=-5
+LaserProfileAction=0
+QA_imagesize=0
+QA_light=0
+QA_shutter=0
+QA_whitebalance=0
+score=0
+lensX=153.662
+lensY=87.776
+lensZ=6.777
+glueScore=0.1
+findGlueTime=0.2
+tailGlueTime=0.2
+offsetMark=0
+circle1=0
+circle2=0
+hs_x=0
+hs_y=0
+hs_z=0
+hs_initialz=0
+tipX2=0
+tipY2=0
+tipZ2=0
+ccdX2=0
+ccdY2=0
+ccdZ2=0
+tipX=103.731
+tipY=85.811
+tipZ=15.78
+cameraX=1.187997
+cameraY=-38.74701
+cameraZ=0
+offsetGlueOut=0
+focus=7.347
+findDelay=0.2
+SearchRangeOrgX0=0
+SearchRangeOrgY0=0
+SearchRangeWidth0=640
+SearchRangeHeight0=480
+SearchRangeOrgX1=0
+SearchRangeOrgY1=0
+SearchRangeWidth1=0
+SearchRangeHeight1=0
+detail=0
+bright=0=0
+exposure=625=0
+gain=363=0
+pan=8=0
+shutter=814=0
+gamma=1024
+red=550
+blue=810
+LastestTipOffsetX=0
+LastestTipOffsetY=0
+LastestTipOffsetZ=0
+hs_in=8
+hs_out=5
+hs_limit=10
+hs_speed=0
+mminch=0

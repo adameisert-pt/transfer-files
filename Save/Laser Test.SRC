@@ -1,0 +1,245 @@
+Z Clearance Setup,5,1
+Line dispense Setup,.1,0,0,0,1,0
+Backtrack Setup,20,20,100,4
+Line Speed,50
+
+
+
+//Dispense Dot,120,85,38.766
+
+
+
+// 1
+Dispense Dot,100,95,38.766
+Circle,93.694,95.779,38.766,8.93,0,360
+Multi Needle,2
+Line Speed,2
+Circle,44.334,118.069,20,8.93,0,720
+Dummy Point,50.64,117.29,20,0
+Wait Point,0.25
+
+// 2
+//Dispense Dot,115,95,38.766
+//Multi Needle,2
+//Dummy Point,65.64,117.29,20,0
+//Wait Point,0.5
+
+
+
+// 3
+//Dispense Dot,130,95,38.766
+//Multi Needle,2
+//Dummy Point,80.64,117.29,20,0
+//Wait Point,.75
+
+
+
+// 4
+//Dispense Dot,145,95,38.766
+//Multi Needle,2
+//Dummy Point,95.64,117.29,20,0
+//Wait Point,1
+
+
+// 5
+//Dispense Dot,100,110,38.766
+//Dummy Point,50.64,132.29,20,0
+//Wait Point,1.5
+
+// 6
+//Dispense Dot,115,110,38.766
+//Multi Needle,2
+//Dummy Point,65.64,132.29,20,0
+//Wait Point,2
+
+
+
+// 7
+//Dispense Dot,130,110,38.766
+//Multi Needle,2
+//Dummy Point,80.64,132.29,20,0
+//Wait Point,3
+
+
+
+// 8
+//Dispense Dot,145,110,38.766
+//Multi Needle,2
+//Dummy Point,95.64,132.29,20,0
+//Wait Point,5
+
+
+
+//Circle,108.694,95.779,38.766,8.93,0,360
+//Dummy Point,15,0,20,0
+//Wait Point,10
+
+Circle,123.694,95.779,38.766,8.93,0,360
+Multi Needle,2
+Line Speed,20
+Circle,74.334,118.069,20,8.93,0,360
+Line Speed,50
+Multi Needle,1
+
+//Circle,138.694,95.779,38.766,8.93,0,360
+//Multi Needle,2
+//Line Speed,20
+//Circle,89.334,118.069,20,8.93,0,360
+
+Multi Needle,1
+End Program
+
+[option]
+LaserEnable=1
+isGray=0
+colorR=0
+hasDrop=0
+gap_spline=0
+DoffsetX=0
+DoffsetY=0
+isInch=0
+fastMatch=0
+alarmEnable=0
+alarmX=0
+alarmY=0
+smallZ=0
+alarmZ=0
+ringMark=0
+lightDefault=0
+lightOffset=0
+distantScaleX=0
+distantScaleY=0
+weightGlue=0
+weightAmount=0
+weightSecond=0
+weightVoltage=0
+weighAirBig=0
+colorG=0
+weightX=0
+weightY=0
+weightZ=0
+colorB=0
+matchPixel=1
+skip=0
+screenOffset=0
+evenOffset=0
+LightHighX=67.461
+LightHighY=126.751
+LightHighZ=24.06
+suckLocateX=0
+suckLocateY=0
+suckLocateZ=0
+LightDistance=0
+homeBeforeRun=0
+music=0
+detectLength=10
+thick=0
+baseSubtract=5.932
+pinTouch=0
+highSubtract=0
+LaserLocateX=45.583
+LaserLocateY=147.029
+LaserLocateZ=29.021
+absoluteZ=29.9920001602173
+tipOffsetX=0
+tipOffsetY=0
+tipOffsetZ=0
+gluePutTime=0
+CCDPixelScaleX=96.905
+CCDPixelScaleY=97.94432
+CCDPixelScaleX1=100
+CCDPixelScaleY1=100
+CCDFocusHeight=0
+XYMoveSpeed=100
+ZMoveSpeed=50
+UMoveSpeed=90
+tipHomeX=0
+tipHomeY=0
+tipHomeZ=0
+tipHomeU=0
+tipAdjustX=19.364
+tipAdjustY=163.449
+tipAdjustZ=24.378
+GlueInterval=10
+outGlueTime=1
+outGlueEnable=0
+HomePark=0
+MaximumAmount=0
+NowCountWarn=0
+GlueTimeWarn=0
+UVwait=0
+move_acc=200
+vector_acc=200
+LaserH=0
+LaserL=0
+LaserLimitEnable=0
+LaserProfileXStep=200
+LaserProfileYMax=5
+LaserProfileYMin=-5
+LaserProfileMax=0
+LaserProfileMin=0
+LaserProfileSkipErr=0
+LaserProfileMaxValue=5
+LaserProfileMinValue=-5
+LaserProfileAction=0
+QA_imagesize=0
+QA_light=0
+QA_shutter=0
+QA_whitebalance=0
+FixturePlane=63.470,93.452,-4.054~63.470,93.452,-4.0543~
+score=0
+lensX=69.295
+lensY=195.877
+lensZ=26.036
+glueScore=0
+findGlueTime=0
+tailGlueTime=0
+offsetMark=0
+circle1=0
+circle2=0
+hs_x=0
+hs_y=0
+hs_z=0
+hs_initialz=0
+tipX2=0
+tipY2=0
+tipZ2=0
+ccdX2=0
+ccdY2=0
+ccdZ2=0
+tipX=0
+tipY=203.776
+tipZ=0
+cameraX=-1.241
+cameraY=-38.84399
+cameraZ=0
+offsetGlueOut=0
+focus=27.655
+findDelay=0.2
+SearchRangeOrgX0=0
+SearchRangeOrgY0=0
+SearchRangeWidth0=640
+SearchRangeHeight0=480
+SearchRangeOrgX1=0
+SearchRangeOrgY1=0
+SearchRangeWidth1=0
+SearchRangeHeight1=0
+detail=0
+bright=0=0
+exposure=625=0
+gain=363=0
+pan=8=0
+shutter=814=0
+gamma=1024
+red=550
+blue=810
+lvMultiTip=1~12~19.794,188.099,31.697~69.279,195.891,25.598~0~0~0~0~0~0~0.000:0.000:0.000
+lvMultiTip=2~1~0,203.776,0~69.295,195.877,26.036~0~0~0~0~0~0~0.000:0.000:0.000
+LastestTipOffsetX=0
+LastestTipOffsetY=0
+LastestTipOffsetZ=0
+hs_in=8
+hs_out=5
+hs_limit=10
+hs_speed=0
+mminch=0

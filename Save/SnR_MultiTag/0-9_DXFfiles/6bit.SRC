@@ -1,0 +1,197 @@
+Line Start,202.966,202.467,39.927
+Line Passing,202.814,203.464,39.927
+Line Passing,202.34,204.356,39.927
+Line Passing,201.591,205.026,39.927
+Line Passing,200.673,205.425,39.927
+Line Passing,199.841,205.53,39.927
+Line Passing,198.842,205.369,39.927
+Line Passing,197.955,204.894,39.927
+Line Passing,197.283,204.142,39.927
+Line Passing,196.897,203.215,39.927
+Line Passing,196.813,202.485,39.927
+Line Passing,196.962,201.491,39.927
+Line Passing,197.344,200.562,39.927
+Line Passing,197.858,199.693,39.927
+Line Passing,197.93,199.581,39.927
+Line Passing,200.915,195.017,39.927
+Line Passing,201.606,195.56,39.927
+Line Passing,198.964,199.601,39.927
+Line Passing,199.961,199.505,39.927
+Line Passing,200,199.504,39.927
+Line Passing,200.99,199.66,39.927
+Line Passing,201.869,200.15,39.927
+Line Passing,202.536,200.896,39.927
+Line Passing,202.906,201.832,39.927
+Line End,202.966,202.455,39.927
+Line Start,199.811,200.53,39.927
+Line Passing,198.826,200.734,39.927
+Line Passing,198.064,201.381,39.927
+Line Passing,197.72,202.322,39.927
+Line End,197.71,202.513,39.927
+Line Start,202.069,202.521,39.927
+Line Passing,201.796,201.558,39.927
+Line Passing,201.074,200.865,39.927
+Line Passing,200.121,200.547,39.927
+Line End,199.821,200.53,39.927
+Line Start,199.889,204.504,39.927
+Line Passing,200.869,204.3,39.927
+Line Passing,201.664,203.678,39.927
+Line Passing,202.055,202.756,39.927
+Line End,202.069,202.529,39.927
+Line Start,197.71,202.521,39.927
+Line Passing,197.977,203.486,39.927
+Line Passing,198.695,204.185,39.927
+Line Passing,199.652,204.493,39.927
+Line End,199.881,204.504,39.927
+
+[option]
+LaserEnable=1
+isGray=0
+colorR=0
+hasDrop=0
+gap_spline=1
+DoffsetX=0
+DoffsetY=0
+isInch=0
+fastMatch=0
+alarmEnable=0
+alarmX=0
+alarmY=0
+smallZ=0
+alarmZ=0
+ringMark=0
+lightDefault=0
+lightOffset=0
+distantScaleX=0
+distantScaleY=0
+weightGlue=0
+weightAmount=0
+weightSecond=0
+weightVoltage=0
+weighAirBig=0
+colorG=0
+weightX=0
+weightY=0
+weightZ=0
+colorB=0
+matchPixel=1
+skip=0
+screenOffset=0
+evenOffset=0
+LightHighX=68.24
+LightHighY=127.904
+LightHighZ=24.096
+suckLocateX=0
+suckLocateY=0
+suckLocateZ=0
+LightDistance=0
+homeBeforeRun=0
+music=0
+detectLength=10
+thick=0
+baseSubtract=5.957
+pinTouch=34.47
+highSubtract=2.206
+LaserLocateX=45.583
+LaserLocateY=147.029
+LaserLocateZ=29.021
+absoluteZ=30.0529997787476
+tipOffsetX=0
+tipOffsetY=0
+tipOffsetZ=0
+gluePutTime=0
+CCDPixelScaleX=96.905
+CCDPixelScaleY=97.94432
+CCDPixelScaleX1=100
+CCDPixelScaleY1=100
+CCDFocusHeight=0
+XYMoveSpeed=100
+ZMoveSpeed=50
+UMoveSpeed=90
+tipHomeX=0
+tipHomeY=0
+tipHomeZ=0
+tipHomeU=0
+tipAdjustX=16.876
+tipAdjustY=163.81
+tipAdjustZ=30.102
+GlueInterval=10
+outGlueTime=1
+outGlueEnable=0
+HomePark=0
+MaximumAmount=0
+NowCountWarn=0
+GlueTimeWarn=0
+UVwait=0
+move_acc=200
+vector_acc=200
+LaserH=0
+LaserL=0
+LaserLimitEnable=0
+LaserProfileXStep=200
+LaserProfileYMax=5
+LaserProfileYMin=-5
+LaserProfileMax=0
+LaserProfileMin=0
+LaserProfileSkipErr=0
+LaserProfileMaxValue=5
+LaserProfileMinValue=-5
+LaserProfileAction=0
+QA_imagesize=0
+QA_light=0
+QA_shutter=0
+QA_whitebalance=0
+score=0
+lensX=72.081
+lensY=182.776
+lensZ=24.807
+glueScore=0.1
+findGlueTime=0.2
+tailGlueTime=0.2
+offsetMark=0
+circle1=0
+circle2=0
+hs_x=0
+hs_y=0
+hs_z=0
+hs_initialz=0
+tipX2=0
+tipY2=0
+tipZ2=0
+ccdX2=0
+ccdY2=0
+ccdZ2=0
+tipX=18.934
+tipY=180.767
+tipZ=36.676
+cameraX=-1.241
+cameraY=-38.84399
+cameraZ=0
+offsetGlueOut=0
+focus=27.655
+findDelay=0.2
+SearchRangeOrgX0=0
+SearchRangeOrgY0=0
+SearchRangeWidth0=640
+SearchRangeHeight0=480
+SearchRangeOrgX1=0
+SearchRangeOrgY1=0
+SearchRangeWidth1=0
+SearchRangeHeight1=0
+detail=0
+bright=0=0
+exposure=625=0
+gain=363=0
+pan=8=0
+shutter=814=0
+gamma=1024
+red=550
+blue=810
+LastestTipOffsetX=0
+LastestTipOffsetY=0
+LastestTipOffsetZ=0
+hs_in=8
+hs_out=5
+hs_limit=10
+hs_speed=0
+mminch=0

@@ -1,0 +1,605 @@
+Z Clearance Setup 5 1  ; 5mm relative clearance
+
+; Step 1: Binary tree for tag_pos (Channels 5??)
+[TagRoot]
+Input 5 1 4xx  ; Channel 5 (PositionBit0)
+Input 5 0 0xx
+
+[4xx]
+Input,6,1,10001
+Input 6 0 4xx0
+
+[0xx]
+Input 6 1 2xx
+Input 6 0 0xx0
+
+[6xx]
+Input 7 1 7
+Input 7 0 6
+
+[4xx0]
+Input 7 1 5
+Input 7 0 4
+
+[2xx]
+Input 7 1 3
+Input 7 0 2
+
+[0xx0]
+Input 7 1 1
+Input 7 0 0
+
+[0]
+Set tag_pos 0  ; Tag 1
+Goto Label Tag[tag_pos]
+
+[1]
+Set tag_pos 1  ; Tag 2
+Goto Label Tag[tag_pos]
+
+[2]
+Set tag_pos 2  ; Tag 3
+Goto Label Tag[tag_pos]
+
+[3]
+Set tag_pos 3  ; Tag 4
+Goto Label Tag[tag_pos]
+
+[4]
+Set tag_pos 4  ; Tag 5
+Goto Label Tag[tag_pos]
+
+[5]
+Set tag_pos 5  ; Tag 6
+Goto Label Tag[tag_pos]
+
+[6]
+Set tag_pos 6  ; Tag 7
+Goto Label Tag[tag_pos]
+
+[7]
+Set tag_pos 7  ; Tag 8
+Goto Label Tag[tag_pos]
+
+; Step 2: Fiducial blocks
+[Tag0]  ; Tag 1 ([1,1], 000)
+Fiducial Mark 157 441 30.989 11  ; First fiducial
+Fiducial Mark 207 441 30.989 12  ; Second fiducial
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Goto Label BitCheck
+
+[Tag1]  ; Tag 2 ([2,1], 001)
+Fiducial Mark 157 361 30.641 13
+Fiducial Mark 207 361 30.641 14
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Goto Label BitCheck
+
+[Tag2]  ; Tag 3 ([3,1], 010)
+Fiducial Mark 157 281 31 15
+Fiducial Mark 207 281 31 16
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Goto Label BitCheck
+
+[Tag3]  ; Tag 4 ([4,1], 011)
+Fiducial Mark 157 201 30.989 17
+Fiducial Mark 207 201 30.989 18
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Goto Label BitCheck
+
+[Tag4]  ; Tag 5 ([1,2], 100)
+Fiducial Mark 277 441 30.989 19
+Fiducial Mark 327 441 30.989 20
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Goto Label BitCheck
+
+[Tag5]  ; Tag 6 ([2,2], 101)
+Fiducial Mark 277 361 30.641 21
+Fiducial Mark 327 361 30.641 22
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Goto Label BitCheck
+
+[Tag6]  ; Tag 7 ([3,2], 110)
+Fiducial Mark 277 281 31 23
+Fiducial Mark 327 281 31 24
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Goto Label BitCheck
+
+[Tag7]  ; Tag 8 ([4,2], 111)
+Fiducial Mark 277 201 30.989 25
+Fiducial Mark 327 201 30.989 26
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Goto Label BitCheck
+
+; Step 3: Bit print tree (Channels 1??)
+[BitCheck]
+Input 4 1 1xxx
+Input 4 0 0xxx
+
+[1xxx]
+Input 3 1 11xx
+Input 3 0 10xx
+
+[0xxx]
+Input 3 1 01xx
+Input 3 0 00xx
+
+[11xx]
+Input 2 1 111x
+Input 2 0 110x
+
+[10xx]
+Input 2 1 101x
+Input 2 0 100x
+
+[01xx]
+Input 2 1 011x
+Input 2 0 010x
+
+[00xx]
+Input 2 1 001x
+Input 2 0 000x
+
+[111x]
+Input 1 1 15
+Input 1 0 14
+
+[110x]
+Input 1 1 13
+Input 1 0 12
+
+[101x]
+Input 1 1 11
+Input 1 0 10
+
+[100x]
+Input 1 1 9
+Input 1 0 8
+
+[011x]
+Input 1 1 7
+Input 1 0 6
+
+[010x]
+Input 1 1 5
+Input 1 0 4
+
+[001x]
+Input 1 1 3
+Input 1 0 2
+
+[000x]
+Input 1 1 1
+Input 1 0 0
+
+[0]
+Set bit 0  ; Tag Complete
+Goto Label Bit[bit]
+
+[1]
+Set bit 1  ; Bit 1
+Goto Label Bit[bit]
+
+[2]
+Set bit 2  ; Bit 2
+Goto Label Bit[bit]
+
+[3]
+Set bit 3  ; Bit 3
+Goto Label Bit[bit]
+
+[4]
+Set bit 4  ; Bit 4
+Goto Label Bit[bit]
+
+[5]
+Set bit 5  ; Bit 5
+Goto Label Bit[bit]
+
+[6]
+Set bit 6  ; Bit 6
+Goto Label Bit[bit]
+
+[7]
+Set bit 7  ; Bit 7
+Goto Label Bit[bit]
+
+[8]
+Set bit 8  ; Bit 8
+Goto Label Bit[bit]
+
+[9]
+Set bit 9  ; Bit 9
+Goto Label Bit[bit]
+
+[10]
+Set bit 10  ; Bit 10
+Goto Label Bit[bit]
+
+[11]
+Set bit 11  ; Bit 11 (ignored)
+Goto Label Bit[bit]
+
+[12]
+Set bit 12  ; Bit 12 (ignored)
+Goto Label Bit[bit]
+
+[13]
+Set bit 13  ; Bit 13 (ignored)
+Goto Label Bit[bit]
+
+[14]
+Set bit 14  ; Bit 14 (ignored)
+Goto Label Bit[bit]
+
+[15]
+Set bit 15  ; Bit 15 (ignored)
+Goto Label Bit[bit]
+
+; Step 4: Print the bit
+[Bit0]
+End Program
+
+[Bit1]
+Dummy Point tag_x tag_y tag_z 0  ; Reference position
+Line Dispense Setup 0.2 0 0 0 0.1 0.1  ; Example parameters
+Line Start tag_x+1 tag_y+1 tag_z
+Arc Point tag_x+2 tag_y+1 tag_z
+Arc Point tag_x+1 tag_y+2 tag_z
+Arc Point tag_x+0 tag_y+1 tag_z
+Line End tag_x+1 tag_y+1 tag_z
+Goto Label Cure[tag_pos]
+
+[Bit2]
+Dummy Point tag_x tag_y tag_z 0
+Line Dispense Setup 0.2 0 0 0 0.1 0.1
+Line Start tag_x+2 tag_y+1 tag_z
+Arc Point tag_x+3 tag_y+1 tag_z
+Arc Point tag_x+2 tag_y+2 tag_z
+Arc Point tag_x+1 tag_y+1 tag_z
+Line End tag_x+2 tag_y+1 tag_z
+Goto Label Cure[tag_pos]
+
+[Bit3]
+Dummy Point tag_x tag_y tag_z 0
+Line Dispense Setup 0.2 0 0 0 0.1 0.1
+Line Start tag_x+3 tag_y+1 tag_z
+Arc Point tag_x+4 tag_y+1 tag_z
+Arc Point tag_x+3 tag_y+2 tag_z
+Arc Point tag_x+2 tag_y+1 tag_z
+Line End tag_x+3 tag_y+1 tag_z
+Goto Label Cure[tag_pos]
+
+[Bit4]
+Dummy Point tag_x tag_y tag_z 0
+Line Dispense Setup 0.2 0 0 0 0.1 0.1
+Line Start tag_x+4 tag_y+1 tag_z
+Arc Point tag_x+5 tag_y+1 tag_z
+Arc Point tag_x+4 tag_y+2 tag_z
+Arc Point tag_x+3 tag_y+1 tag_z
+Line End tag_x+4 tag_y+1 tag_z
+Goto Label Cure[tag_pos]
+
+[Bit5]
+Dummy Point tag_x tag_y tag_z 0
+Line Dispense Setup 0.2 0 0 0 0.1 0.1
+Line Start tag_x+5 tag_y+1 tag_z
+Arc Point tag_x+6 tag_y+1 tag_z
+Arc Point tag_x+5 tag_y+2 tag_z
+Arc Point tag_x+4 tag_y+1 tag_z
+Line End tag_x+5 tag_y+1 tag_z
+Goto Label Cure[tag_pos]
+
+[Bit6]
+Dummy Point tag_x tag_y tag_z 0
+Line Dispense Setup 0.2 0 0 0 0.1 0.1
+Line Start tag_x+6 tag_y+1 tag_z
+Arc Point tag_x+7 tag_y+1 tag_z
+Arc Point tag_x+6 tag_y+2 tag_z
+Arc Point tag_x+5 tag_y+1 tag_z
+Line End tag_x+6 tag_y+1 tag_z
+Goto Label Cure[tag_pos]
+
+[Bit7]
+Dummy Point tag_x tag_y tag_z 0
+Line Dispense Setup 0.2 0 0 0 0.1 0.1
+Line Start tag_x+7 tag_y+1 tag_z
+Arc Point tag_x+8 tag_y+1 tag_z
+Arc Point tag_x+7 tag_y+2 tag_z
+Arc Point tag_x+6 tag_y+1 tag_z
+Line End tag_x+7 tag_y+1 tag_z
+Goto Label Cure[tag_pos]
+
+[Bit8]
+Dummy Point tag_x tag_y tag_z 0
+Line Dispense Setup 0.2 0 0 0 0.1 0.1
+Line Start tag_x+8 tag_y+1 tag_z
+Arc Point tag_x+9 tag_y+1 tag_z
+Arc Point tag_x+8 tag_y+2 tag_z
+Arc Point tag_x+7 tag_y+1 tag_z
+Line End tag_x+8 tag_y+1 tag_z
+Goto Label Cure[tag_pos]
+
+[Bit9]
+Dummy Point tag_x tag_y tag_z 0
+Line Dispense Setup 0.2 0 0 0 0.1 0.1
+Line Start tag_x+9 tag_y+1 tag_z
+Arc Point tag_x+10 tag_y+1 tag_z
+Arc Point tag_x+9 tag_y+2 tag_z
+Arc Point tag_x+8 tag_y+1 tag_z
+Line End tag_x+9 tag_y+1 tag_z
+Goto Label Cure[tag_pos]
+
+[Bit10]
+Dummy Point tag_x tag_y tag_z 0
+Line Dispense Setup 0.2 0 0 0 0.1 0.1
+Line Start tag_x+10 tag_y+1 tag_z
+Arc Point tag_x+11 tag_y+1 tag_z
+Arc Point tag_x+10 tag_y+2 tag_z
+Arc Point tag_x+9 tag_y+1 tag_z
+Line End tag_x+10 tag_y+1 tag_z
+Goto Label Cure[tag_pos]
+
+[Bit11]
+Goto Label BitCheck  ; Ignored
+
+[Bit12]
+Goto Label BitCheck  ; Ignored
+
+[Bit13]
+Goto Label BitCheck  ; Ignored
+
+[Bit14]
+Goto Label BitCheck  ; Ignored
+
+[Bit15]
+Goto Label BitCheck  ; Ignored
+
+; Step 5: UV cure
+[Cure0]  ; Tag 1
+Point 11.2 77.5 23
+Setup Dispense Port 2.1  ; Channel 2 HIGH
+Wait Point 5
+Setup Dispense Port 2.0  ; Channel 2 LOW
+Setup Dispense Port 1.1  ; Channel 1 HIGH
+Wait Point 1
+Setup Dispense Port 1.0  ; Channel 1 LOW
+Goto Label BitCheck
+
+[Cure1]  ; Tag 2
+Point 11.2 157.5 23
+Setup Dispense Port 2.1
+Wait Point 5
+Setup Dispense Port 2.0
+Setup Dispense Port 1.1
+Wait Point 1
+Setup Dispense Port 1.0
+Goto Label BitCheck
+
+[Cure2]  ; Tag 3
+Point 11.2 237.5 23
+Setup Dispense Port 2.1
+Wait Point 5
+Setup Dispense Port 2.0
+Setup Dispense Port 1.1
+Wait Point 1
+Setup Dispense Port 1.0
+Goto Label BitCheck
+
+[Cure3]  ; Tag 4
+Point 11.2 317.5 23
+Setup Dispense Port 2.1
+Wait Point 5
+Setup Dispense Port 2.0
+Setup Dispense Port 1.1
+Wait Point 1
+Setup Dispense Port 1.0
+Goto Label BitCheck
+
+[Cure4]  ; Tag 5
+Point 131.2 77.5 23
+Setup Dispense Port 2.1
+Wait Point 5
+Setup Dispense Port 2.0
+Setup Dispense Port 1.1
+Wait Point 1
+Setup Dispense Port 1.0
+Goto Label BitCheck
+
+[Cure5]  ; Tag 6
+Point 131.2 157.5 23
+Setup Dispense Port 2.1
+Wait Point 5
+Setup Dispense Port 2.0
+Setup Dispense Port 1.1
+Wait Point 1
+Setup Dispense Port 1.0
+Goto Label BitCheck
+
+[Cure6]  ; Tag 7
+Point 131.2 237.5 23
+Setup Dispense Port 2.1
+Wait Point 5
+Setup Dispense Port 2.0
+Setup Dispense Port 1.1
+Wait Point 1
+Setup Dispense Port 1.0
+Goto Label BitCheck
+
+[Cure7]  ; Tag 8
+Point 131.2 317.5 23
+Setup Dispense Port 2.1
+Wait Point 5
+Setup Dispense Port 2.0
+Setup Dispense Port 1.1
+Wait Point 1
+Setup Dispense Port 1.0
+Goto Label BitCheck
+
+[option]
+LaserEnable=1
+isGray=0
+colorR=0
+hasDrop=0
+gap_spline=1
+DoffsetX=0
+DoffsetY=0
+isInch=0
+fastMatch=0
+alarmEnable=0
+alarmX=0
+alarmY=0
+smallZ=0
+alarmZ=0
+ringMark=0
+lightDefault=0
+lightOffset=0
+distantScaleX=0
+distantScaleY=0
+weightGlue=0
+weightAmount=0
+weightSecond=0
+weightVoltage=0
+weighAirBig=0
+colorG=0
+weightX=0
+weightY=0
+weightZ=0
+colorB=0
+matchPixel=1
+skip=0
+screenOffset=0
+evenOffset=0
+LightHighX=68.24
+LightHighY=127.904
+LightHighZ=24.096
+suckLocateX=0
+suckLocateY=0
+suckLocateZ=0
+LightDistance=0
+homeBeforeRun=0
+music=0
+detectLength=10
+thick=0
+baseSubtract=5
+pinTouch=25.213
+highSubtract=2.440999
+LaserLocateX=45.772
+LaserLocateY=146.737
+LaserLocateZ=23.51
+absoluteZ=29.096
+tipOffsetX=0
+tipOffsetY=0
+tipOffsetZ=0
+gluePutTime=0
+CCDPixelScaleX=96.905
+CCDPixelScaleY=97.94432
+CCDPixelScaleX1=100
+CCDPixelScaleY1=100
+CCDFocusHeight=0
+XYMoveSpeed=100
+ZMoveSpeed=50
+UMoveSpeed=90
+tipHomeX=0
+tipHomeY=0
+tipHomeZ=0
+tipHomeU=0
+tipAdjustX=18.761
+tipAdjustY=163.871
+tipAdjustZ=24.382
+GlueInterval=10
+outGlueTime=1
+outGlueEnable=0
+HomePark=0
+MaximumAmount=0
+NowCountWarn=0
+GlueTimeWarn=0
+UVwait=0
+move_acc=200
+vector_acc=200
+LaserH=0
+LaserL=0
+LaserLimitEnable=0
+LaserProfileXStep=200
+LaserProfileYMax=5
+LaserProfileYMin=-5
+LaserProfileMax=0
+LaserProfileMin=0
+LaserProfileSkipErr=0
+LaserProfileMaxValue=5
+LaserProfileMinValue=-5
+LaserProfileAction=0
+QA_imagesize=0
+QA_light=0
+QA_shutter=0
+QA_whitebalance=0
+FixturePlane=63.470,93.452,-4.054~63.470,93.452,-4.0543~
+score=0
+lensX=72.673
+lensY=183.624
+lensZ=20.016
+glueScore=0.1
+findGlueTime=0.2
+tailGlueTime=0.2
+offsetMark=0
+circle1=0
+circle2=0
+hs_x=0
+hs_y=0
+hs_z=0
+hs_initialz=0
+tipX2=0
+tipY2=0
+tipZ2=0
+ccdX2=0
+ccdY2=0
+ccdZ2=0
+tipX=19.599
+tipY=181.361
+tipZ=27.654
+cameraX=-1.078001
+cameraY=-38.728
+cameraZ=0
+offsetGlueOut=0
+focus=30.989
+findDelay=0.2
+SearchRangeOrgX0=0
+SearchRangeOrgY0=0
+SearchRangeWidth0=640
+SearchRangeHeight0=480
+SearchRangeOrgX1=0
+SearchRangeOrgY1=0
+SearchRangeWidth1=0
+SearchRangeHeight1=0
+detail=0
+bright=0=0
+exposure=625=0
+gain=363=0
+pan=8=0
+shutter=814=0
+gamma=1024
+red=550
+blue=810
+LastestTipOffsetX=0
+LastestTipOffsetY=0
+LastestTipOffsetZ=0
+hs_in=8
+hs_out=5
+hs_limit=10
+hs_speed=0
+mminch=0

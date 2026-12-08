@@ -1,0 +1,235 @@
+Z Clearance Setup,5,1
+Line dispense Setup,.2,0,0,0,0,0
+Backtrack Setup,20,20,100,4
+Line Speed,5
+
+Fiducial Mark,156.767,89.856,27.655,2
+Fiducial Mark,200.822,89.795,27.655,2
+Fiducial Mark,178.863,117.834,27.655,2
+Fiducial Mark Adjust
+
+//Laser Detect,1
+//Line Start,112.611,92.434,37.666
+//Arc Point,104.23,83.815,37.666
+//Line Passing,95.707,92.434,37.666
+//Arc Point,104.23,100.735,37.666
+//Line End,112.611,92.434,37.666
+//Line Start,156.609,92.19,37.666
+//Arc Point,148.144,83.747,37.666
+//Line Passing,139.705,92.19,37.666
+//Arc Point,148.144,100.663,37.666
+//Line End,156.609,92.19,37.666
+//Line Start,134.631,120.233,37.666
+//Arc Point,126.06,111.785,37.666
+//Line Passing,117.738,120.233,37.666
+//Arc Point,126.06,135.689,37.666
+//Line End,134.631,120.233,37.666
+//Laser Detect,0
+
+//Laser Adjust,1
+//Line Start,112.711,92.434,37.738
+//Arc Point,104.23,83.865,37.738
+//Line Passing,95.907,92.434,37.738
+//Arc Point,104.23,100.935,37.738
+//Line End,112.711,92.434,37.738
+//Line Start,156.709,92.19,37.738
+//Arc Point,148.144,83.847,37.738
+//Line Passing,139.805,92.19,37.738
+//Arc Point,148.144,100.813,37.738
+//Line End,156.709,92.19,37.738
+//Line Start,134.731,120.233,37.738
+//Arc Point,126.06,111.785,37.738
+//Line Passing,117.838,120.233,37.738
+//Arc Point,126.06,128.839,37.738
+//Line End,134.731,120.233,37.738
+//Laser Adjust,0
+
+// L2
+Line Start,112.711,92.434,37.677
+Arc Point,104.23,83.865,37.677
+Line Passing,95.907,92.434,37.677
+Arc Point,104.23,100.935,37.677
+Line End,112.711,92.434,37.677
+Line Start,156.809,92.19,37.677
+Arc Point,148.144,83.847,37.677
+Line Passing,139.805,92.19,37.677
+Arc Point,148.144,100.813,37.697
+Line End,156.809,92.19,37.697
+Line Start,134.731,120.233,37.677
+Arc Point,126.06,111.785,37.677
+Line Passing,117.838,120.233,37.677
+Arc Point,126.06,128.839,37.677
+Line End,134.731,120.233,37.677
+
+// L3
+//Line Start,112.711,92.434,37.62
+//Arc Point,104.23,83.865,37.62
+//Line Passing,95.907,92.434,37.62
+//Arc Point,104.23,100.935,37.62
+//Line End,112.711,92.434,37.62
+//Line Start,156.809,92.19,37.62
+//Arc Point,148.144,83.847,37.62
+//Line Passing,139.805,92.19,37.62
+//Arc Point,148.144,100.813,37.62
+//Line End,156.809,92.19,37.62
+//Line Start,134.731,120.233,37.62
+//Arc Point,126.06,111.785,37.62
+//Line Passing,117.838,120.233,37.62
+//Arc Point,126.06,128.839,37.62
+//Line End,134.731,120.233,37.62
+
+
+
+Park Position
+
+[option]
+LaserEnable=1
+isGray=0
+colorR=0
+hasDrop=0
+gap_spline=0
+DoffsetX=0
+DoffsetY=0
+isInch=0
+fastMatch=0
+alarmEnable=0
+alarmX=0
+alarmY=0
+smallZ=0
+alarmZ=0
+ringMark=0
+lightDefault=0
+lightOffset=0
+distantScaleX=0
+distantScaleY=0
+weightGlue=0
+weightAmount=0
+weightSecond=0
+weightVoltage=0
+weighAirBig=0
+colorG=0
+weightX=0
+weightY=0
+weightZ=0
+colorB=0
+matchPixel=1
+skip=0
+screenOffset=0
+evenOffset=0
+LightHighX=67.461
+LightHighY=126.751
+LightHighZ=24.06
+suckLocateX=0
+suckLocateY=0
+suckLocateZ=0
+LightDistance=0
+homeBeforeRun=0
+music=0
+detectLength=10
+thick=0
+baseSubtract=5.932
+pinTouch=32.837
+highSubtract=2.206
+LaserLocateX=45.583
+LaserLocateY=147.029
+LaserLocateZ=29.021
+absoluteZ=29.9920001602173
+tipOffsetX=0
+tipOffsetY=0
+tipOffsetZ=0
+gluePutTime=0
+CCDPixelScaleX=96.905
+CCDPixelScaleY=97.94432
+CCDPixelScaleX1=100
+CCDPixelScaleY1=100
+CCDFocusHeight=0
+XYMoveSpeed=100
+ZMoveSpeed=50
+UMoveSpeed=90
+tipHomeX=0
+tipHomeY=0
+tipHomeZ=0
+tipHomeU=0
+tipAdjustX=16.876
+tipAdjustY=163.81
+tipAdjustZ=30.102
+GlueInterval=10
+outGlueTime=1
+outGlueEnable=0
+HomePark=0
+MaximumAmount=0
+NowCountWarn=0
+GlueTimeWarn=0
+UVwait=0
+move_acc=200
+vector_acc=200
+LaserH=0
+LaserL=0
+LaserLimitEnable=0
+LaserProfileXStep=200
+LaserProfileYMax=5
+LaserProfileYMin=-5
+LaserProfileMax=0
+LaserProfileMin=0
+LaserProfileSkipErr=0
+LaserProfileMaxValue=5
+LaserProfileMinValue=-5
+LaserProfileAction=0
+QA_imagesize=0
+QA_light=0
+QA_shutter=0
+QA_whitebalance=0
+score=0
+lensX=71.652
+lensY=182.702
+lensZ=24.807
+glueScore=0.1
+findGlueTime=0.2
+tailGlueTime=0.2
+offsetMark=0
+circle1=0
+circle2=0
+hs_x=0
+hs_y=0
+hs_z=0
+hs_initialz=0
+tipX2=0
+tipY2=0
+tipZ2=0
+ccdX2=0
+ccdY2=0
+ccdZ2=0
+tipX=18.934
+tipY=180.767
+tipZ=35.043
+cameraX=-1.241
+cameraY=-38.84399
+cameraZ=0
+offsetGlueOut=0
+focus=27.655
+findDelay=0.2
+SearchRangeOrgX0=0
+SearchRangeOrgY0=0
+SearchRangeWidth0=640
+SearchRangeHeight0=480
+SearchRangeOrgX1=0
+SearchRangeOrgY1=0
+SearchRangeWidth1=0
+SearchRangeHeight1=0
+detail=0
+bright=0=0
+exposure=625=0
+gain=363=0
+pan=8=0
+shutter=814=0
+gamma=1024
+red=550
+blue=810
+LastestTipOffsetX=0
+LastestTipOffsetY=0
+LastestTipOffsetZ=0
+hs_in=8
+hs_out=5
+hs_limit=10
+hs_speed=0
+mminch=0

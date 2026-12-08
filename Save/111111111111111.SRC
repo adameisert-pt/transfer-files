@@ -1,0 +1,565 @@
+Z Clearance Setup,5,1
+Line dispense Setup,.02,0,0,0,1,0
+Backtrack Setup,20,20,100,4
+Var,uv_cure,555
+Var,next_bit,666
+Var,bit_tree,777
+Var,bit,333
+
+
+// Position Bits Binary Tree
+
+// 4's Position
+Input,7,1,18288
+Input,7,0,18088
+
+// 2's Position
+Label,8288
+Input,6,1,18228
+Input,6,0,18208
+Label,8088
+Input,6,1,18028
+Input,6,0,18008
+
+// 1's Position
+Label,8228
+Input,6,1,18222
+Input,6,0,18220
+Label,8208
+Input,6,1,18202
+Input,6,0,18200
+Label,8028
+Input,6,1,18022
+Input,6,0,18020
+Label,8008
+Input,6,1,18002
+Input,6,0,18000
+
+// Pos_Var Assgn
+Label,8222
+Var,tag_pos,87
+Goto Label,77
+Label,8220
+Var,tag_pos,86
+Goto Label,76
+Label,8202
+Var,tag_pos,85
+Goto Label,75
+Label,8200
+Var,tag_pos,84
+Goto Label,74
+Label,8022
+Var,tag_pos,83
+Goto Label,73
+Label,8020
+Var,tag_pos,82
+Goto Label,72
+Label,8002
+Var,tag_pos,81
+Goto Label,71
+Label,8000
+Var,tag_pos,80
+Goto Label,70
+
+// Fiducial Position
+Label,70
+Fiducial Mark,157,57,30.989,14
+Fiducial Mark,207,57,30.989,14
+Fiducial Mark Adjust
+Goto Label,bit_tree
+
+Label,71
+Fiducial Mark,157,137,30.989,14
+Fiducial Mark,207,137,30.989,14
+Fiducial Mark Adjust
+Goto Label,bit_tree
+
+Label,72
+Fiducial Mark,157,217,30.989,14
+Fiducial Mark,207,217,30.989,14
+Fiducial Mark Adjust
+Goto Label,bit_tree
+
+Label,73
+Fiducial Mark,157,297,30.989,14
+Fiducial Mark,207,297,30.989,14
+Fiducial Mark Adjust
+Goto Label,bit_tree
+
+Label,74
+Fiducial Mark,277,57,30.989,14
+Fiducial Mark,327,57,30.989,14
+Fiducial Mark Adjust
+Goto Label,bit_tree
+
+Label,75
+Circle,170,50,29.713,2,5,34
+Fiducial Mark,277,137,30.989,14
+Fiducial Mark,327,137,30.989,14
+Fiducial Mark Adjust
+Goto Label,bit_tree
+
+Label,76
+Fiducial Mark,277,217,30.989,14
+Fiducial Mark,327,217,30.989,14
+Fiducial Mark Adjust
+Goto Label,bit_tree
+
+Label,77
+Fiducial Mark,277,297,30.989,14
+Fiducial Mark,327,297,30.989,14
+Fiducial Mark Adjust
+Goto Label,bit_tree
+
+
+
+
+
+
+
+
+// Print Bits Binary Tree
+// 8's Position
+
+Label,777
+Initialize
+Input,4,1,11999
+Input,4,0,10999
+
+// 4's Position
+Label,1999
+Input,3,1,11199
+Input,3,0,11099
+Label,999
+Input,3,1,10199
+Input,3,0,10099
+
+// 2's Position
+Label,1199
+Input,2,1,11119
+Input,2,0,11109
+Label,1099
+Input,2,1,11019
+Input,2,0,11009
+Label,199
+Input,2,1,10119
+Input,2,0,10109
+Label,99
+Input,2,1,10019
+Input,2,0,10009
+
+// 1's Position
+Label,1119
+Input,1,1,11111
+Input,1,0,11110
+Label,1109
+Input,1,1,11101
+Input,1,0,11100
+Label,1019
+Input,1,1,11011
+Input,1,0,11010
+Label,1009
+Input,1,1,11001
+Input,1,0,11000
+Label,119
+Input,1,1,10111
+Input,1,0,10110
+Label,109
+Input,1,1,10101
+Input,1,0,10100
+Label,19
+Input,1,1,10011
+Input,1,0,10010
+Label,9
+Input,1,1,10051
+Input,1,0,10000
+
+// Assign Bit Vars
+Label,51
+Var,bit,bit-bit+1
+Goto Label,tag_pos
+Label,10
+Var,bit,bit-bit+2
+Goto Label,tag_pos
+Label,11
+Var,bit,bit-bit+3
+Goto Label,tag_pos
+Label,100
+Var,bit,bit-bit+4
+Goto Label,tag_pos
+Label,101
+Var,bit,bit-bit+5
+Goto Label,tag_pos
+Label,110
+Var,bit,bit-bit+6
+Goto Label,tag_pos
+Label,111
+Var,bit,bit-bit+7
+Goto Label,tag_pos
+Label,1000
+Var,bit,bit-bit+8
+Goto Label,tag_pos
+Label,1001
+Var,bit,bit-bit+9
+Goto Label,tag_pos
+Label,1010
+Var,bit,bit-bit+10
+Goto Label,tag_pos
+
+
+// Print Tag Positions
+Label,80
+Call Pattern,50,50,30,bit
+Call Pattern,50,50,30,uv_cure
+Call Pattern,50,50,30,next_bit
+Goto Label,bit_tree
+
+Label,81
+Call Pattern,50,130,30,bit
+Call Pattern,50,130,30,uv_cure
+Call Pattern,50,130,30,next_bit
+Goto Label,bit_tree
+
+Label,82
+Call Pattern,0,160,0,bit
+Call Pattern,0,160,0,uv_cure
+Call Pattern,0,160,0,next_bit
+Goto Label,bit_tree
+
+Label,83
+Call Pattern,0,240,0,bit
+Call Pattern,0,240,0,uv_cure
+Call Pattern,0,240,0,next_bit
+Goto Label,bit_tree
+
+Label,84
+Call Pattern,120,0,0,bit
+Call Pattern,120,0,0,uv_cure
+Call Pattern,120,0,0,next_bit
+Goto Label,bit_tree
+
+Label,85
+Call Pattern,120,80,0,bit
+Call Pattern,120,80,0,uv_cure
+Call Pattern,120,80,0,next_bit
+Goto Label,bit_tree
+
+Label,86
+Call Pattern,120,160,0,bit
+Call Pattern,120,160,0,uv_cure
+Call Pattern,120,240,0,next_bit
+Goto Label,bit_tree
+
+Label,87
+Call Pattern,120,240,0,bit
+Call Pattern,120,240,0,uv_cure
+Call Pattern,120,240,0,next_bit
+Goto Label,bit_tree
+
+
+
+// Print Bits
+
+// Bit 1
+Label,1
+Dispense Dot,100,100,30
+End Pattern
+
+
+// Bit 2
+Label,2
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+End Pattern
+
+
+// Bit 3
+Label,11
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+End Pattern
+
+
+// Bit 4
+Label,100
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+End Pattern
+
+
+
+// Bit 5
+Label,101
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+End Pattern
+
+
+
+// Bit 6
+Label,110
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+End Pattern
+
+
+
+// Bit 7
+Label,111
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+End Pattern
+
+
+
+// Bit 8
+Label,1000
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+End Pattern
+
+
+// Bit 9
+Label,1001
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+End Pattern
+
+
+// Bit 10
+Label,1010
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+End Pattern
+
+
+
+
+// UV Cure
+Label,555
+Dummy Point,11.2,77.5,23,0
+Output,2,1
+Wait Point,5
+Output,2,0
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+End Pattern
+
+// Next Bit Signal
+Label,666
+Dummy Point,11.2,77.5,23,0
+Output,1,1
+Wait Point,1
+Output,1,0
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+Dispense Dot,100,100,30
+End Pattern
+
+
+// All bits printed
+Label,0
+End Program
+
+
+
+
+
+
+
+
+
+
+[option]
+LaserEnable=1
+isGray=0
+colorR=0
+hasDrop=0
+gap_spline=1
+DoffsetX=0
+DoffsetY=0
+isInch=0
+fastMatch=0
+alarmEnable=0
+alarmX=0
+alarmY=0
+smallZ=0
+alarmZ=0
+ringMark=0
+lightDefault=0
+lightOffset=0
+distantScaleX=0
+distantScaleY=0
+weightGlue=0
+weightAmount=0
+weightSecond=0
+weightVoltage=0
+weighAirBig=0
+colorG=0
+weightX=0
+weightY=0
+weightZ=0
+colorB=0
+matchPixel=1
+skip=0
+screenOffset=0
+evenOffset=0
+LightHighX=68.24
+LightHighY=127.904
+LightHighZ=24.096
+suckLocateX=0
+suckLocateY=0
+suckLocateZ=0
+LightDistance=0
+homeBeforeRun=0
+music=0
+detectLength=10
+thick=0
+baseSubtract=5
+pinTouch=25.213
+highSubtract=2.440999
+LaserLocateX=45.772
+LaserLocateY=146.737
+LaserLocateZ=23.51
+absoluteZ=29.096
+tipOffsetX=0
+tipOffsetY=0
+tipOffsetZ=0
+gluePutTime=0
+CCDPixelScaleX=96.905
+CCDPixelScaleY=97.94432
+CCDPixelScaleX1=100
+CCDPixelScaleY1=100
+CCDFocusHeight=0
+XYMoveSpeed=100
+ZMoveSpeed=50
+UMoveSpeed=90
+tipHomeX=0
+tipHomeY=0
+tipHomeZ=0
+tipHomeU=0
+tipAdjustX=18.761
+tipAdjustY=163.871
+tipAdjustZ=24.382
+GlueInterval=10
+outGlueTime=1
+outGlueEnable=0
+HomePark=0
+MaximumAmount=0
+NowCountWarn=0
+GlueTimeWarn=0
+UVwait=0
+move_acc=200
+vector_acc=200
+LaserH=0
+LaserL=0
+LaserLimitEnable=0
+LaserProfileXStep=200
+LaserProfileYMax=5
+LaserProfileYMin=-5
+LaserProfileMax=0
+LaserProfileMin=0
+LaserProfileSkipErr=0
+LaserProfileMaxValue=5
+LaserProfileMinValue=-5
+LaserProfileAction=0
+QA_imagesize=0
+QA_light=0
+QA_shutter=0
+QA_whitebalance=0
+FixturePlane=63.470,93.452,-4.054~63.470,93.452,-4.0543~
+score=0
+lensX=72.673
+lensY=183.624
+lensZ=20.016
+glueScore=0.1
+findGlueTime=0.2
+tailGlueTime=0.2
+offsetMark=0
+circle1=0
+circle2=0
+hs_x=0
+hs_y=0
+hs_z=0
+hs_initialz=0
+tipX2=0
+tipY2=0
+tipZ2=0
+ccdX2=0
+ccdY2=0
+ccdZ2=0
+tipX=19.599
+tipY=181.361
+tipZ=27.654
+cameraX=-1.078001
+cameraY=-38.728
+cameraZ=0
+offsetGlueOut=0
+focus=30.989
+findDelay=0.2
+SearchRangeOrgX0=0
+SearchRangeOrgY0=0
+SearchRangeWidth0=640
+SearchRangeHeight0=480
+SearchRangeOrgX1=0
+SearchRangeOrgY1=0
+SearchRangeWidth1=0
+SearchRangeHeight1=0
+detail=0
+bright=0=0
+exposure=625=0
+gain=363=0
+pan=8=0
+shutter=814=0
+gamma=1024
+red=550
+blue=810
+LastestTipOffsetX=0
+LastestTipOffsetY=0
+LastestTipOffsetZ=0
+hs_in=8
+hs_out=5
+hs_limit=10
+hs_speed=0
+mminch=0

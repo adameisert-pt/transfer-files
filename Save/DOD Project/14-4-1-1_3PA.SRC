@@ -1,0 +1,254 @@
+Z Clearance Setup,5,1
+Line dispense Setup,1.2,0,0,0,.2,0
+Backtrack Setup,15,15,100,4
+Line Speed,1
+
+Line Start,140.39,136.832,18.62
+Line Passing,126.49,136.832,18.62
+Line Passing,126.49,131.932,18.62
+Line Passing,127.39,131.932,18.62
+Line Passing,127.39,135.932,18.62
+Line Passing,139.49,135.932,18.62
+Line Passing,139.49,123.832,18.62
+Line Passing,127.39,123.832,18.62
+Line Passing,127.39,127.832,18.62
+Line Passing,126.49,127.832,18.62
+Line Passing,126.49,122.932,18.62
+Line Passing,140.39,122.932,18.62
+Line Passing,140.39,136.832,18.62
+Line Passing,126.59,136.732,18.62
+Line Passing,126.59,132.032,18.62
+Line Passing,127.29,132.032,18.62
+Line Passing,127.29,136.032,18.62
+Line Passing,139.59,136.032,18.62
+Line Passing,139.59,123.732,18.62
+Line Passing,127.29,123.732,18.62
+Line Passing,127.29,127.732,18.62
+Line Passing,126.59,127.732,18.62
+Line Passing,126.59,123.032,18.62
+Line Passing,140.29,123.032,18.62
+Line Passing,140.29,136.732,18.62
+Line Passing,126.69,136.632,18.62
+Line Passing,126.69,132.132,18.62
+Line Passing,127.19,132.132,18.62
+Line Passing,127.19,136.132,18.62
+Line Passing,139.69,136.132,18.62
+Line Passing,139.69,123.632,18.62
+Line Passing,127.19,123.632,18.62
+Line Passing,127.19,127.632,18.62
+Line Passing,126.69,127.632,18.62
+Line Passing,126.69,123.132,18.62
+Line Passing,140.19,123.132,18.62
+Line Passing,140.19,136.632,18.62
+Line Passing,126.79,136.532,18.62
+Line Passing,126.79,132.232,18.62
+Line Passing,127.09,132.232,18.62
+Line Passing,127.09,136.232,18.62
+Line Passing,139.79,136.232,18.62
+Line Passing,139.79,123.532,18.62
+Line Passing,127.09,123.532,18.62
+Line Passing,127.09,127.532,18.62
+Line Passing,126.79,127.532,18.62
+Line Passing,126.79,123.232,18.62
+Line Passing,140.09,123.232,18.62
+Line Passing,140.09,136.532,18.62
+Line Passing,126.89,136.432,18.62
+Line Passing,126.89,132.332,18.62
+Line Passing,126.99,132.332,18.62
+Line Passing,126.99,136.332,18.62
+Line Passing,139.89,136.332,18.62
+Line Passing,139.89,123.432,18.62
+Line Passing,126.99,123.432,18.62
+Line Passing,126.99,127.432,18.62
+Line Passing,126.89,127.432,18.62
+Line Passing,126.89,123.332,18.62
+Line Passing,139.99,123.332,18.62
+Line End,139.99,136.432,18.62
+Line Start,128.5,131.822,18.62
+Line Passing,128.5,127.942,18.62
+Line Passing,129.38,127.942,18.62
+Line Passing,129.38,131.822,18.62
+Line Passing,128.5,131.822,18.62
+Line Passing,128.62,128.062,18.62
+Line Passing,129.26,128.062,18.62
+Line Passing,129.26,131.702,18.62
+Line Passing,128.62,131.702,18.62
+Line Passing,128.74,128.182,18.62
+Line Passing,129.14,128.182,18.62
+Line Passing,129.14,131.582,18.62
+Line Passing,128.74,131.582,18.62
+Line Passing,128.86,128.302,18.62
+Line Passing,129.02,128.302,18.62
+Line Passing,129.02,131.462,18.62
+Line End,128.86,131.462,18.62
+Line Start,124.5,131.822,18.62
+Line Passing,124.5,127.942,18.62
+Line Passing,125.38,127.942,18.62
+Line Passing,125.38,131.822,18.62
+Line Passing,124.5,131.822,18.62
+Line Passing,124.62,128.062,18.62
+Line Passing,125.26,128.062,18.62
+Line Passing,125.26,131.702,18.62
+Line Passing,124.62,131.702,18.62
+Line Passing,124.74,128.182,18.62
+Line Passing,125.14,128.182,18.62
+Line Passing,125.14,131.582,18.62
+Line Passing,124.74,131.582,18.62
+Line Passing,124.86,128.302,18.62
+Line Passing,125.02,128.302,18.62
+Line Passing,125.02,131.462,18.62
+Line End,124.86,131.462,18.62
+
+Park Position
+
+[option]
+LaserEnable=1
+isGray=0
+colorR=0
+hasDrop=0
+gap_spline=1
+DoffsetX=0
+DoffsetY=0
+isInch=0
+fastMatch=0
+alarmEnable=0
+alarmX=0
+alarmY=0
+smallZ=0
+alarmZ=0
+ringMark=0
+lightDefault=0
+lightOffset=0
+distantScaleX=0
+distantScaleY=0
+weightGlue=0
+weightAmount=0
+weightSecond=0
+weightVoltage=0
+weighAirBig=0
+colorG=0
+weightX=0
+weightY=0
+weightZ=0
+colorB=0
+matchPixel=1
+skip=0
+screenOffset=0
+evenOffset=0
+LightHighX=0
+LightHighY=0
+LightHighZ=0
+suckLocateX=0
+suckLocateY=0
+suckLocateZ=0
+LightDistance=0
+homeBeforeRun=0
+music=0
+detectLength=10
+thick=0
+baseSubtract=0
+pinTouch=50.567
+highSubtract=3.808002
+LaserLocateX=0
+LaserLocateY=0
+LaserLocateZ=0
+absoluteZ=0
+tipOffsetX=0
+tipOffsetY=0
+tipOffsetZ=0
+gluePutTime=0
+CCDPixelScaleX=16.56314
+CCDPixelScaleY=16.96971
+CCDPixelScaleX1=100
+CCDPixelScaleY1=100
+CCDFocusHeight=0
+XYMoveSpeed=100
+ZMoveSpeed=50
+UMoveSpeed=90
+tipHomeX=0
+tipHomeY=0
+tipHomeZ=0
+tipHomeU=0
+tipAdjustX=2.939
+tipAdjustY=134.605
+tipAdjustZ=48.415
+GlueInterval=10
+outGlueTime=1
+outGlueEnable=0
+HomePark=0
+MaximumAmount=0
+NowCountWarn=0
+GlueTimeWarn=0
+UVwait=0
+move_acc=200
+vector_acc=200
+LaserH=0
+LaserL=0
+LaserLimitEnable=0
+LaserProfileXStep=200
+LaserProfileYMax=5
+LaserProfileYMin=-5
+LaserProfileMax=0
+LaserProfileMin=0
+LaserProfileSkipErr=0
+LaserProfileMaxValue=5
+LaserProfileMinValue=-5
+LaserProfileAction=0
+QA_imagesize=0
+QA_light=0
+QA_shutter=0
+QA_whitebalance=0
+score=0
+lensX=42.007
+lensY=139.361
+lensZ=33.047
+glueScore=0.1
+findGlueTime=0.2
+tailGlueTime=0.2
+offsetMark=1
+circle1=0
+circle2=0
+hs_x=0
+hs_y=0
+hs_z=0
+hs_initialz=0
+tipX2=0
+tipY2=0
+tipZ2=0
+ccdX2=0
+ccdY2=0
+ccdZ2=0
+tipX=3.865
+tipY=150.593
+tipZ=54.375
+cameraX=0
+cameraY=0
+cameraZ=0
+offsetGlueOut=0
+focus=35.49
+findDelay=0.2
+SearchRangeOrgX0=0
+SearchRangeOrgY0=0
+SearchRangeWidth0=640
+SearchRangeHeight0=480
+SearchRangeOrgX1=0
+SearchRangeOrgY1=0
+SearchRangeWidth1=0
+SearchRangeHeight1=0
+detail=0
+bright=0=0
+exposure=625=0
+gain=363=0
+pan=8=0
+shutter=814=0
+gamma=1024
+red=550
+blue=810
+LastestTipOffsetX=0
+LastestTipOffsetY=0
+LastestTipOffsetZ=0
+hs_in=8
+hs_out=5
+hs_limit=10
+hs_speed=0
+mminch=0

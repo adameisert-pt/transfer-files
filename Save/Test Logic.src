@@ -1,0 +1,453 @@
+Z Clearance Setup,5,1
+Line Dispense Setup,0.2,0,0,0,0.1,0.1
+Backtrack Setup,20,20,100,4
+Line Speed,20
+
+// Initialize tag_pos
+Set tag_pos 0
+Var tag_pos (Channel5*4 + Channel6*2 + Channel7*1)
+Call Subroutine tag_pos
+
+// Tag 1 ([1,1], 000)
+Label,0
+Fiducial Mark,157,57,30.989,11
+Fiducial Mark,207,57,30.989,12
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Call Subroutine 100
+Call Return
+
+// Tag 2 ([2,1], 001)
+Label,1
+Fiducial Mark,157,137,30.989,13
+Fiducial Mark,207,137,30.989,14
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Call Subroutine 100
+Call Return
+
+// Tag 3 ([3,1], 010)
+Label,2
+Fiducial Mark,157,217,30.989,15
+Fiducial Mark,207,217,30.989,16
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Call Subroutine 100
+Call Return
+
+// Tag 4 ([4,1], 011)
+Label,3
+Fiducial Mark,157,297,30.989,17
+Fiducial Mark,207,297,30.989,18
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Call Subroutine 100
+Call Return
+
+// Tag 5 ([1,2], 100)
+Label,4
+Fiducial Mark,277,57,30.989,19
+Fiducial Mark,327,57,30.989,20
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Call Subroutine 100
+Call Return
+
+// Tag 6 ([2,2], 101)
+Label,5
+Fiducial Mark,277,137,30.989,21
+Fiducial Mark,327,137,30.989,22
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Call Subroutine 100
+Call Return
+
+// Tag 7 ([3,2], 110)
+Label,6
+Fiducial Mark,277,217,30.989,23
+Fiducial Mark,327,217,30.989,24
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Call Subroutine 100
+Call Return
+
+// Tag 8 ([4,2], 111)
+Label,7
+Fiducial Mark,277,297,30.989,25
+Fiducial Mark,327,297,30.989,26
+Var tag_x adjusted_x
+Var tag_y adjusted_y
+Var tag_z adjusted_z
+Call Subroutine 100
+Call Return
+
+// Bit Check Subroutine
+Label,100
+Set bit_num 0
+Var bit_num (Channel1*8 + Channel2*4 + Channel3*2 + Channel4*1)
+Call Subroutine bit_num
+Call Return
+
+// Bit 0: Tag Complete
+Label,0
+End Program
+
+// Bit 1
+Label,1
+Line Speed,5
+Line Start,(tag_x+1),(tag_y+1),tag_z
+Arc Point,(tag_x+2),(tag_y+1),tag_z
+Arc Point,(tag_x+1),(tag_y+2),tag_z
+Arc Point,(tag_x),(tag_y+1),tag_z
+Line End.
+Point,11.2,77.5,23
+Output,2,1
+Wait Point,5
+Output,2,0
+Output,1,1
+Wait Point,1
+Output,1,0
+Call Subroutine 100
+Call Return
+
+// Bit 2
+Label,2
+Line Speed,3.2
+Line Start,(tag_x+2),(tag_y+1),tag_z
+Arc Point,(tag_x+3),(tag_y+1),tag_z
+Arc Point,(tag_x+2),(tag_y+2),tag_z
+Arc Point,(tag_x+1),(tag_y+1),tag_z
+Line End.
+Point,11.2,157.5,23
+Output,2,1
+Wait Point,5
+Output,2,0
+Output,1,1
+Wait Point,1
+Output,1,0
+Call Subroutine 100
+Call Return
+
+// Bit 3
+Label,3
+Line Speed,2.5
+Line Start,(tag_x+3),(tag_y+1),tag_z
+Arc Point,(tag_x+4),(tag_y+1),tag_z
+Arc Point,(tag_x+3),(tag_y+2),tag_z
+Arc Point,(tag_x+2),(tag_y+1),tag_z
+Line End.
+Point,11.2,237.5,23
+Output,2,1
+Wait Point,5
+Output,2,0
+Output,1,1
+Wait Point,1
+Output,1,0
+Call Subroutine 100
+Call Return
+
+// Bit 4
+Label,4
+Line Speed,1.8
+Line Start,(tag_x+4),(tag_y+1),tag_z
+Arc Point,(tag_x+5),(tag_y+1),tag_z
+Arc Point,(tag_x+4),(tag_y+2),tag_z
+Arc Point,(tag_x+3),(tag_y+1),tag_z
+Line End.
+Point,11.2,317.5,23
+Output,2,1
+Wait Point,5
+Output,2,0
+Output,1,1
+Wait Point,1
+Output,1,0
+Call Subroutine 100
+Call Return
+
+// Bit 5
+Label,5
+Line Speed,1.2
+Line Start,(tag_x+5),(tag_y+1),tag_z
+Arc Point,(tag_x+6),(tag_y+1),tag_z
+Arc Point,(tag_x+5),(tag_y+2),tag_z
+Arc Point,(tag_x+4),(tag_y+1),tag_z
+Line End.
+Point,131.2,77.5,23
+Output,2,1
+Wait Point,5
+Output,2,0
+Output,1,1
+Wait Point,1
+Output,1,0
+Call Subroutine 100
+Call Return
+
+// Bit 6
+Label,6
+Line Speed,1.8
+Line Start,(tag_x+6),(tag_y+1),tag_z
+Arc Point,(tag_x+7),(tag_y+1),tag_z
+Arc Point,(tag_x+6),(tag_y+2),tag_z
+Arc Point,(tag_x+5),(tag_y+1),tag_z
+Line End.
+Point,131.2,157.5,23
+Output,2,1
+Wait Point,5
+Output,2,0
+Output,1,1
+Wait Point,1
+Output,1,0
+Call Subroutine 100
+Call Return
+
+// Bit 7
+Label,7
+Line Speed,1.2
+Line Start,(tag_x+7),(tag_y+1),tag_z
+Arc Point,(tag_x+8),(tag_y+1),tag_z
+Arc Point,(tag_x+7),(tag_y+2),tag_z
+Arc Point,(tag_x+6),(tag_y+1),tag_z
+Line End.
+Point,131.2,237.5,23
+Output,2,1
+Wait Point,5
+Output,2,0
+Output,1,1
+Wait Point,1
+Output,1,0
+Call Subroutine 100
+Call Return
+
+// Bit 8
+Label,8
+Line Speed,1.5
+Line Start,(tag_x+8),(tag_y+1),tag_z
+Arc Point,(tag_x+9),(tag_y+1),tag_z
+Arc Point,(tag_x+8),(tag_y+2),tag_z
+Arc Point,(tag_x+7),(tag_y+1),tag_z
+Line End.
+Point,131.2,317.5,23
+Output,2,1
+Wait Point,5
+Output,2,0
+Output,1,1
+Wait Point,1
+Output,1,0
+Call Subroutine 100
+Call Return
+
+// Bit 9
+Label,9
+Line Speed,1.2
+Line Start,(tag_x+9),(tag_y+1),tag_z
+Arc Point,(tag_x+10),(tag_y+1),tag_z
+Arc Point,(tag_x+9),(tag_y+2),tag_z
+Arc Point,(tag_x+8),(tag_y+1),tag_z
+Line End.
+Point,131.2,77.5,23
+Output,2,1
+Wait Point,5
+Output,2,0
+Output,1,1
+Wait Point,1
+Output,1,0
+Call Subroutine 100
+Call Return
+
+// Bit 10
+Label,10
+Line Speed,0.9
+Line Start,(tag_x+10),(tag_y+1),tag_z
+Arc Point,(tag_x+11),(tag_y+1),tag_z
+Arc Point,(tag_x+10),(tag_y+2),tag_z
+Arc Point,(tag_x+9),(tag_y+1),tag_z
+Line End.
+Point,131.2,317.5,23
+Output,2,1
+Wait Point,5
+Output,2,0
+Output,1,1
+Wait Point,1
+Output,1,0
+Call Subroutine 100
+Call Return
+
+// Ignored Bits (11??5)
+Label,11
+Call Subroutine 100
+Call Return
+
+Label,12
+Call Subroutine 100
+Call Return
+
+Label,13
+Call Subroutine 100
+Call Return
+
+Label,14
+Call Subroutine 100
+Call Return
+
+Label,15
+Call Subroutine 100
+Call Return
+[option]
+LaserEnable=1
+isGray=0
+colorR=0
+hasDrop=0
+gap_spline=1
+DoffsetX=0
+DoffsetY=0
+isInch=0
+fastMatch=0
+alarmEnable=0
+alarmX=0
+alarmY=0
+smallZ=0
+alarmZ=0
+ringMark=0
+lightDefault=0
+lightOffset=0
+distantScaleX=0
+distantScaleY=0
+weightGlue=0
+weightAmount=0
+weightSecond=0
+weightVoltage=0
+weighAirBig=0
+colorG=0
+weightX=0
+weightY=0
+weightZ=0
+colorB=0
+matchPixel=1
+skip=0
+screenOffset=0
+evenOffset=0
+LightHighX=68.24
+LightHighY=127.904
+LightHighZ=24.096
+suckLocateX=0
+suckLocateY=0
+suckLocateZ=0
+LightDistance=0
+homeBeforeRun=0
+music=0
+detectLength=10
+thick=0
+baseSubtract=5
+pinTouch=25.213
+highSubtract=2.440999
+LaserLocateX=45.772
+LaserLocateY=146.737
+LaserLocateZ=23.51
+absoluteZ=29.096
+tipOffsetX=0
+tipOffsetY=0
+tipOffsetZ=0
+gluePutTime=0
+CCDPixelScaleX=96.905
+CCDPixelScaleY=97.94432
+CCDPixelScaleX1=100
+CCDPixelScaleY1=100
+CCDFocusHeight=0
+XYMoveSpeed=100
+ZMoveSpeed=50
+UMoveSpeed=90
+tipHomeX=0
+tipHomeY=0
+tipHomeZ=0
+tipHomeU=0
+tipAdjustX=18.761
+tipAdjustY=163.871
+tipAdjustZ=24.382
+GlueInterval=10
+outGlueTime=1
+outGlueEnable=0
+HomePark=0
+MaximumAmount=0
+NowCountWarn=0
+GlueTimeWarn=0
+UVwait=0
+move_acc=200
+vector_acc=200
+LaserH=0
+LaserL=0
+LaserLimitEnable=0
+LaserProfileXStep=200
+LaserProfileYMax=5
+LaserProfileYMin=-5
+LaserProfileMax=0
+LaserProfileMin=0
+LaserProfileSkipErr=0
+LaserProfileMaxValue=5
+LaserProfileMinValue=-5
+LaserProfileAction=0
+QA_imagesize=0
+QA_light=0
+QA_shutter=0
+QA_whitebalance=0
+FixturePlane=63.470,93.452,-4.054~63.470,93.452,-4.0543~
+score=0
+lensX=72.673
+lensY=183.624
+lensZ=20.016
+glueScore=0.1
+findGlueTime=0.2
+tailGlueTime=0.2
+offsetMark=0
+circle1=0
+circle2=0
+hs_x=0
+hs_y=0
+hs_z=0
+hs_initialz=0
+tipX2=0
+tipY2=0
+tipZ2=0
+ccdX2=0
+ccdY2=0
+ccdZ2=0
+tipX=19.599
+tipY=181.361
+tipZ=27.654
+cameraX=-1.078001
+cameraY=-38.728
+cameraZ=0
+offsetGlueOut=0
+focus=30.989
+findDelay=0.2
+SearchRangeOrgX0=0
+SearchRangeOrgY0=0
+SearchRangeWidth0=640
+SearchRangeHeight0=480
+SearchRangeOrgX1=0
+SearchRangeOrgY1=0
+SearchRangeWidth1=0
+SearchRangeHeight1=0
+detail=0
+bright=0=0
+exposure=625=0
+gain=363=0
+pan=8=0
+shutter=814=0
+gamma=1024
+red=550
+blue=810
+LastestTipOffsetX=0
+LastestTipOffsetY=0
+LastestTipOffsetZ=0
+hs_in=8
+hs_out=5
+hs_limit=10
+hs_speed=0
+mminch=0
