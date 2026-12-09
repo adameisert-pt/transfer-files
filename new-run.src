@@ -1,0 +1,127 @@
+
+// Wait for init command 
+// while input 1 doesnt go high, wait. 
+
+Label, 10
+Input, 1, 0, 10010
+
+// Get value to print
+
+Set, Bit0, 0
+Set, Bit1, 0
+Set, Bit2, 0
+Set, Bit3, 0
+Set, Bit4, 0
+Set, Bit5, 0
+Set, Bit6, 0
+Set, Bit7, 0
+Set, Bit8, 0
+Set, Bit9, 0
+Set, TagNumber, 0
+Set, PositionNumber, 0
+
+Input, 1, 1, CheckBit0
+Label, CheckedBit0
+Input, 2, 1, CheckBit1
+Label, CheckedBit1
+Input, 3, 1, CheckBit2
+Label, CheckedBit2
+Input, 4, 1, CheckBit3
+Label, CheckedBit3
+Input, 5, 1, CheckBit4
+Label, CheckedBit4
+Input, 6, 1, CheckBit5
+Label, CheckedBit5
+Input, 7, 1, CheckBit6
+Label, CheckedBit6
+Input, 8, 1, CheckBit7
+Label, CheckedBit7
+
+Var, TagNumber, Bit0 + Bit1 + Bit2 + Bit3 + Bit4 + Bit5 + Bit6 + Bit7 + Bit8 + Bit9
+
+// Let PLC know number was recieved. Wait for next input.
+Output, 1, 1
+Label, 20
+Input, 1, 0, 10020
+
+// get position input on tray 
+
+Set, Position1, 0
+Set, Position2, 0
+Set, Position3, 0
+Set, Position4, 0
+Set, Position5, 0
+
+Input, 1, 1, CheckPosition1
+Label, CheckedPosition1
+Input, 2, 1, CheckPosition2
+Label, CheckedPosition2
+Input, 3, 1, CheckPosition3
+Label, CheckedPosition3
+Input, 4, 1, CheckPosition4
+Label, CheckedPosition4
+Input, 5, 1, CheckPosition5
+Label, CheckedPosition5
+
+Var PositionNumber, Position1 + Position2 + Position3 + Position4 + Position5
+
+# start printing 
+
+# move to position 
+
+// test this by moving a variable mount based off tag num / position 
+
+Line Start, 0, 0, 0
+Line End, TagNumber, PositionNumber
+
+# print value 
+
+# send done 
+
+# get next value 
+
+# Extra program stuff 
+
+// check bit
+Label, CheckBit0
+Set, Bit0, 1
+Goto Label, CheckedBit0
+Label, CheckBit1
+Set, Bit1, 2
+Goto Label, CheckedBit1
+Label, CheckBit2
+Set, Bit2, 4
+Goto Label, CheckedBit2
+Label, CheckBit3
+Set, Bit3, 8
+Goto Label, CheckedBit3
+Label, CheckBit4
+Set, Bit4, 16
+Goto Label, CheckedBit4
+Label, CheckBit5
+Set, Bit5, 32
+Goto Label, CheckedBit5
+Label, CheckBit6
+Set, Bit6, 64
+Goto Label, CheckedBit6
+Label, CheckBit7
+Set, Bit7, 128
+Goto Label, CheckedBit7
+
+// check position
+Label, CheckPosition1
+Set, Position1, 1
+Goto Label, CheckedPosition1
+Label, CheckPosition2
+Set, Position2, 2
+Goto Label, CheckedPosition2
+Label, CheckPosition3
+Set, Position3, 4
+Goto Label, CheckedPosition3
+Label, CheckPosition4
+Set, Position4, 8
+Goto Label, CheckedPosition4
+Label, CheckPosition5
+Set, Position5, 16
+Goto Label, CheckedPosition5
+
