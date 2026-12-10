@@ -75,3 +75,4 @@ class StatusResponse(BaseModel):
     PositionBit2: bool
     Web_InitComplete: bool
     Web_EightIndex: int  # Added Web_EightIndex
+

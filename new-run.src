@@ -2,6 +2,36 @@
 // Wait for init command 
 // while input 1 doesnt go high, wait. 
 
+Var, CheckBit0, 100
+Var, CheckedBit0, 101
+Var, CheckBit1, 102
+Var, CheckedBit1, 103
+Var, CheckBit2, 104
+Var, CheckedBit2, 105
+Var, CheckBit3, 106
+Var, CheckedBit3, 107
+Var, CheckBit4, 108
+Var, CheckedBit4, 109
+Var, CheckBit5, 110
+Var, CheckedBit5, 111
+Var, CheckBit6, 112
+Var, CheckedBit6, 113
+Var, CheckBit7, 114
+Var, CheckedBit7, 115
+
+Var, CheckPosition1, 116
+Var, CheckedPosition1, 117
+Var, CheckPosition2, 118
+Var, CheckedPosition2, 119
+Var, CheckPosition3, 120
+Var, CheckedPosition3, 121
+Var, CheckPosition4, 122
+Var, CheckedPosition4, 123
+Var, CheckPosition5, 124
+Var, CheckedPosition5, 125
+
+Var, End, 999
+
 Label, 10
 Input, 1, 0, 10010
 
@@ -65,14 +95,15 @@ Label, CheckedPosition5
 
 Var PositionNumber, Position1 + Position2 + Position3 + Position4 + Position5
 
+Goto Label, End
+
 # start printing 
 
 # move to position 
 
 // test this by moving a variable mount based off tag num / position 
-
-Line Start, 0, 0, 0
-Line End, TagNumber, PositionNumber
+//Line Start, 0, 0, 0
+//Line End, TagNumber, PositionNumber
 
 # print value 
 
@@ -124,4 +155,7 @@ Goto Label, CheckedPosition4
 Label, CheckPosition5
 Set, Position5, 16
 Goto Label, CheckedPosition5
+
+
+Label, End
 

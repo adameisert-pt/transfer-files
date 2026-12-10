@@ -1,5 +1,6 @@
 import logging
 import time
+from typing import Optional
 from pycomm3 import LogixDriver
 
 logging.basicConfig(level=logging.INFO)
@@ -34,7 +35,7 @@ class PLCComm:
     def __init__(self, ip: str, plc_data):
         self.ip = ip
         self.plc_data = plc_data
-        self.plc = None
+        self.plc: Optional[LogixDriver] = None
         self.connect()  # Initialize connection on startup
 
     def connect(self):
