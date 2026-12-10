@@ -1,0 +1,40 @@
+(* Micro820 Structured Text program.
+   Global variables (create in CCW, External Access = Read/Write):
+     TagNumberArray      : DINT[0..99];   // size must be >= values sent by the Pi
+     TagNumberArrayReady : BOOL;
+   Pi sets TagNumberArrayReady TRUE after writing the array.
+   The PLC steps through the array one element per StepDelay, then clears the flag.
+*)
+
+VAR
+    Output2: BOOL;              // _IO_EM_DO_02: ON while current value > 0
+    ArrayLength: DINT := 100;   // number of elements to process (match the array size)
+    Index: DINT := 0;
+    Running: BOOL := FALSE;
+    StepTimer: TON;
+END_VAR
+
+// Start when the Pi signals the array is ready
+IF TagNumberArrayReady AND NOT Running THEN
+    Running := TRUE;
+    Index := 0;
+END_IF;
+
+IF Running THEN
+    Output2 := TagNumberArray[Index] > 0;
+
+    // Hold each element for 500 ms so the output is visible
+    StepTimer(IN := TRUE, PT := T#500ms);
+    IF StepTimer.Q THEN
+        StepTimer(IN := FALSE, PT := T#500ms);
+        Index := Index + 1;
+
+        IF Index >= ArrayLength THEN
+            Running := FALSE;
+            Output2 := FALSE;
+            TagNumberArrayReady := FALSE;   // tell the Pi we are done
+        END_IF;
+    END_IF;
+ELSE
+    StepTimer(IN := FALSE, PT := T#500ms);
+END_IF;
