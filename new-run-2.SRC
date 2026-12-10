@@ -1,0 +1,115 @@
+
+Output,1,0
+Output,5,1
+
+// init loop
+Label,1
+Input,1,0,10001
+
+// variable declaration
+Set, Bit0, 0
+Set, Bit1, 0
+Set, Bit2, 0
+Set, Bit3, 0
+Set, Bit4, 0
+Set, Bit5, 0
+Set, Bit6, 0
+Set, Bit7, 0
+Set, TagNumber, 0
+
+// check bits 
+Input,1,1,10002
+Label,3
+Input,1,1,10004
+Label,5
+Input,1,1,10006
+Label,7
+Input,1,1,10008
+Label,9
+Input,1,1,10010
+Label,11
+Input,1,1,10012
+Label,13
+Input,1,1,10014
+Label,15
+Input,1,1,10016
+Label,17
+
+Var, TagNumber, Bit0 + Bit1 + Bit2 + Bit3 + Bit4 + Bit5 + Bit6 + Bit7 + Bit8 + Bit9
+
+// position wait 
+
+Label, 51
+Input,1,0,10051
+
+// check position 
+
+Set, Position0, 0
+Set, Position1, 0
+Set, Position2, 0
+Set, Position3, 0
+Set, Position4, 0
+Set, PositionNumber, 0
+
+Input,1,1,10052
+Label 53
+Input,1,1,10054
+Label 55
+Input,1,1,10056
+Label 57
+Input,1,1,10058
+Label 59
+Input,1,1,10060
+Label 61
+
+Goto Label, 999
+
+
+
+
+// set bits 
+Label,2
+Set,Bit0,1
+Goto Label,3
+Label,4
+Set,Bit1,2
+Goto Label,5
+Label,6
+Set,Bit2,4
+Goto Label,7
+Label,8
+Set,Bit3,8
+Goto Label,9
+Label,10
+Set,Bit4,16
+Goto Label,11
+Label,12
+Set,Bit5,32
+Goto Label,13
+Label,14
+Set,Bit6,64
+Goto Label,15
+Label,16
+Set,Bit7,128
+Goto Label,17
+
+// set position 
+
+Label,52
+Set,Position0,1
+Goto Label, 53 
+Label,54
+Set,Position1,2
+Goto Label, 55 
+Label,56
+Set,Position2,4
+Goto Label, 57 
+Label,58
+Set,Position4,8
+Goto Label, 59 
+Label,60
+Set,Position5,16
+Goto Label, 61
+
+
+Label, 999
