@@ -6,11 +6,24 @@
      PositionOutput : BOOL;  // _IO_EM_DO_00
      NumberOutput   : BOOL;  // _IO_EM_DO_01
 *)
-
+(*
 VAR
     PositionOutput: BOOL;   // _IO_EM_DO_00: ON when TagPosition > 0
     NumberOutput: BOOL;     // _IO_EM_DO_01: ON when TagNumber > 0
 END_VAR
+*)
+
+IF PositionOutput THEN
+	_IO_EM_DO_01 := TRUE;
+ELSE
+	_IO_EM_DO_01 := FALSE;
+END_IF;
+
+IF NumberOutput THEN
+	_IO_EM_DO_02 := TRUE;
+ELSE
+	_IO_EM_DO_02 := FALSE;
+END_IF;
 
 PositionOutput := TagPosition > 0;
 NumberOutput := TagNumber > 0;
