@@ -1,7 +1,7 @@
 from pylogix import PLC
 
 
-PLC_IP = "192.168.1.10"
+PLC_IP = "192.168.1.100"
 POSITION_TAG = "TagPosition"
 NUMBER_TAG = "TagNumber"
 
@@ -17,6 +17,6 @@ def send_pair(plc_ip: str, position: int, number: int) -> tuple[str, str]:
 
 
 if __name__ == "__main__":
-    position_status, number_status = send_pair(PLC_IP, 25, 12345)
+    position_status, number_status = send_pair(PLC_IP, 0, 0)
     print(f"{POSITION_TAG}: {position_status}")
     print(f"{NUMBER_TAG}: {number_status}")
