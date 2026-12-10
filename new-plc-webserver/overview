@@ -1,0 +1,9 @@
+
+
+webserver needs to:
+
+Take a list of tag positions, and tag numbers to print 
+
+Send that to a PLC in the form of : "Tag position, tag number, start print"
+
+
